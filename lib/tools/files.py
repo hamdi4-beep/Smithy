@@ -35,4 +35,14 @@ def quickwrite(data, filename, extension=None, directory_path='tmp', append=Fals
             file.write(data)
 
 
-
+def find_large_files(path='.', num_megabytes=1):
+    # 1MB == 1 * 1024 * 1024 bytes
+    size_threshold = num_megabytes * 1024 * 1024
+    large_files = []
+    for foldername, subfolders, filenames in os.walk(path):
+        for filename in filenames:
+            file_path = os.path.join(foldername, filename)
+            file_size = os.path.getsize(file_path)
+            if file_size > size_threshold:
+                large_files.append(file_path)
+    return large_files

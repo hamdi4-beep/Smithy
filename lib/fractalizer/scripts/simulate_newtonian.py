@@ -1,22 +1,14 @@
 import os
 
-from PIL import Image, ImageDraw
 from tqdm import tqdm
 
 # Our imports
 import lib.tools.files as file_tools
-
-
-class ImageManager:
-    def __init__(self, width=400, height=300, background_color="white"):
-        self.width = width
-        self.height = height
-        self.img = Image.new("RGB", (width, height), background_color)
-        self.shapes = []
+from lib.fractalizer.drawing.image_manager import ImageManager2
 
 
 class Simulation:
-    def __init__(self, image_manager: ImageManager, output_path="tmp"):
+    def __init__(self, image_manager: ImageManager2, output_path="tmp"):
         self.manager = image_manager
         self.i = 0
         self.output_path = output_path
@@ -43,6 +35,6 @@ class Simulation:
 
 if __name__ == "__main__":
     file_tools.change_to_project_root()
-    manager = ImageManager()
+    manager = ImageManager2()
     simulation = Simulation(manager, output_path="tmp/simulation")
     simulation.run(save=True)

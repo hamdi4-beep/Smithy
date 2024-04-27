@@ -8,9 +8,10 @@ Unused Imports: (Storing these here because we will likely need them later
 
 import lib.tools.exceptions as local_exceptions
 """
-import os # Primarily for interacting with the filesystem
+import os  # Primarily for interacting with the filesystem
+
 from PIL import ImageDraw
-from tqdm import tqdm # For progress bars
+from tqdm import tqdm  # For progress bars
 
 # Our Imports
 import lib.tools.files as file_tools
@@ -44,17 +45,11 @@ class Simulation:
 
 
 if __name__ == "__main__":
-    # Create an ImageManager instance
+    # Create an ImageManager2 instance
     image_manager = ImageManager()
 
-    # Define simulation parameters
-    width = 800  # replace with actual value
-    height = 600  # replace with actual value
-    dx = 10  # displacement in x-axis
-    dy = 10  # displacement in y-axis
-
     # Create a Simulation instance
-    simulation = Simulation(width, height, dx, dy, image_manager)
+    simulation = Simulation(image_manager=image_manager)
 
     # Run the simulation
-    simulation.run()
+    simulation.run(steps=1000, save=True)

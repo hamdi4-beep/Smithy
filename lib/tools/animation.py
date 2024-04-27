@@ -1,8 +1,8 @@
 import os
 import subprocess
 
-import lib.tools.cli as cli_tools
 import lib.tools.files as file_tools
+from lib.kaizen.decorators.main import kaizenify
 
 
 class AnimationWriter:
@@ -17,6 +17,7 @@ class AnimationWriter:
         self.input_framerate = input_framerate
         self.output_framerate = output_framerate
 
+    @kaizenify
     def to_mp4(self, output_file):
         """
         Convert the images in the input folder to a MP4 video file.
@@ -26,7 +27,7 @@ class AnimationWriter:
         command = [
             'ffmpeg',
             '-framerate', str(self.input_framerate),  # Frame rate
-            '-i', os.path.join(self.input_folder, 'image%03d.png'),  # Input path pattern, expects 3-digit numbers
+            '-i', os.path.join(self.input_folder, '%03d.png'),  # Input path pattern, expects 3-digit numbers
             '-c:v', 'libx264',  # Video codec
             '-r', str(self.output_framerate),  # Output frame rate
             '-pix_fmt', 'yuv420p',  # Pixel format
@@ -35,6 +36,7 @@ class AnimationWriter:
         subprocess.run(command, check=True)
         print(f"Video created at {output_file}")
 
+    @kaizenify
     def to_gif(self, output_file):
         """
         Convert the images in the input folder to a GIF file.
@@ -44,7 +46,7 @@ class AnimationWriter:
         command = [
             'ffmpeg',
             '-framerate', str(self.input_framerate),  # Frame rate
-            '-i', os.path.join(self.input_folder, 'image%03d.png'),  # Input path pattern
+            '-i', os.path.join(self.input_folder, '%03d.png'),  # Input path pattern
             '-vf', 'scale=320:-1:flags=lanczos',  # Scale and use Lanczos filter
             '-gifflags', '+transdiff',  # GIF options
             '-y', output_file  # Output file
@@ -54,17 +56,18 @@ class AnimationWriter:
 
 
 if __name__ == '__main__':
+    DEBUG = True
     # File Operations
     file_tools.change_to_project_root()
-    tmp_folder = 'tmp'
-    output_folder = os.path.join(tmp_folder, 'animations')
-    file_tools.change_to_project_root()
+    simulation_image_folder = 'tmp\\simulation'
+    output_folder = os.path.join('tmp', 'animations')
+    file_tools.upsert_path(output_folder)
 
     # Object Setup
-    converter = AnimationWriter(tmp_folder)
+    converter = AnimationWriter(simulation_image_folder)
 
     # Debugging
-    cli_tools.dprint(os.getenv('PATH',).split(';'),  is_json=True)
+    # cli_tools.dprint(os.getenv('PATH',).split(';'),  is_json=True)
 
     # Imperative Operations
     converter.to_mp4(os.path.join(output_folder, 'output_video.mp4'))

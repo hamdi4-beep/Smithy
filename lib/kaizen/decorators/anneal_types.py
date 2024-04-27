@@ -1,5 +1,6 @@
 import ast
 import inspect
+import textwrap
 from functools import wraps
 
 from lib.kaizen.tools.uncategorized import get_docstring_parameter_types, check_annotation, cast_argument
@@ -12,7 +13,10 @@ def anneal_types(func):
     # Get the function's signature
     signature = inspect.signature(func)
     # Retrieve function docstring
-    docstring = ast.get_docstring(ast.parse(inspect.getsource(func)))
+    source = inspect.getsource(func)
+    source = textwrap.dedent(source)
+    abstract_syntax_tree = ast.parse(source)
+    docstring = ast.get_docstring(abstract_syntax_tree)
 
     @wraps(func)
     def wrapper(*args, **kwargs):

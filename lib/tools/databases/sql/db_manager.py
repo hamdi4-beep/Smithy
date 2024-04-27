@@ -1,15 +1,15 @@
-from sqlalchemy import create_engine, Column, String, Table, MetaData
-from sqlalchemy.orm import sessionmaker
-
-
 from sqlalchemy import create_engine, MetaData
 from sqlalchemy.orm import sessionmaker
+
+from lib.tools.cli import dprint
 
 
 class DBManager:
     def __init__(self, db_name, path='tmp'):
         path = '/'.join([path, db_name])
-        self.engine = create_engine(f'sqlite:///{path}')
+        database_uri = f'sqlite:///{path}'
+        dprint("database_uri:", database_uri)
+        self.engine = create_engine(database_uri)
         self.metadata = MetaData()
         self.metadata.bind = self.engine
         session = sessionmaker(bind=self.engine)

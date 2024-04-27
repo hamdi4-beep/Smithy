@@ -3,14 +3,16 @@ import re
 from lib.tools.exceptions import AnnotationError
 
 
-def get_docstring_parameter_types(doc):
+def get_docstring_parameter_types(docstring):
     """
     This function looks for docstring annotations following the Sphinx format, e.g. ":param int example: description"
     It returns a list of dictionaries that includes parameter names and their types
 
-    :param doc: The docstring to parse
+    :param docstring: The docstring to parse
     :return: List of dictionaries containing "type" and "var" keys
     """
+    if not docstring:
+        return []
 
     sphinx_docstring_pattern = re.compile(r":param\s+(?P<type>[^\s]+)\s+(?P<var>[^\s]+):")
     return [
@@ -18,7 +20,7 @@ def get_docstring_parameter_types(doc):
             "type": match.group('type'),
             "var": match.group('var')
         }
-        for match in re.finditer(sphinx_docstring_pattern, doc)
+        for match in re.finditer(sphinx_docstring_pattern, docstring)
     ]
 
 

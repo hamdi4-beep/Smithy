@@ -2,15 +2,23 @@ import inspect
 from functools import wraps
 
 from lib.kaizen.tables.io_types import IOTypesTable
-from lib.tools.databases.sql.manager import DBManager
-
-# Get a db manager instance
-db_manager = DBManager('io_types.db')
-# Create a table instance with the metadata from db manager
-io_types_table = IOTypesTable(db_manager.metadata)
+from lib.tools.databases.sql.db_manager import DBManager
+from lib.tools.files import change_to_project_root
 
 
-def track_io(func):
+class IOTableManager:
+    def __init__(self, ):
+        change_to_project_root()
+        # Get a db manager instance
+        self.db_manager = DBManager('kaizen.db')
+        # Create a table instance with the metadata from db manager
+        self.io_types_table = IOTypesTable(self.db_manager)
+
+
+def track_io(func, table_manager=IOTableManager):
+    table_manager = table_manager()
+    db_manager = table_manager.db_manager
+    io_types_table = table_manager.io_types_table
     # This function marks the inner function to be tracked wrt input/output types
     @wraps(func)
     def wrapper(*args, **kwargs):

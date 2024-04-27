@@ -1,10 +1,9 @@
 import random
 
 from lib.fractalizer.simulation.actor import Actor
-from lib.fractalizer.simulation.game import Game
 
 if __name__ == "__main__":
-    # Create an ImageManager instance
+    # Create an ImageManager2 instance
     image_manager = ImageManager()
 
     # Define simulation parameters
