@@ -3,7 +3,7 @@ import os
 from pprint import pprint
 
 import lib.tools.exceptions as local_exceptions
-from lib.tools.objects.serialization.json.ultra import ultra_json_serializer
+from lib.tools.objects.serialization.json.ultra import UltraJsonSerializer
 
 
 def x_is_in_one_of_these_strings(x, list_of_strings):
@@ -95,7 +95,7 @@ def dump_json(dictionary_object, pretty=True, filename=None, path=None, to_strin
         indent = 0
     dump_args = {
         'indent': indent,
-        'cls': ultra_json_serializer,
+        'cls': UltraJsonSerializer,
         **kwargs
     }
     if filename and path:
@@ -119,6 +119,9 @@ def dprint(*args, debug=False, pprinted=False, is_json=False, log_generator=None
     :param is_json: If True, we will treat args and kwargs as JSON
     :return: None
     """
+    # Pull out our kwargs so they don't get passed down
+    pop_args = ['debug', 'pprinted', 'is_json', 'log_generator', 'log_directory']
+    kwargs = {k: v for k, v in kwargs.items() if k not in pop_args}
 
     # Short Circuit so we don't clutter production
     if not we_are_debugging(obviously=debug):
@@ -126,23 +129,22 @@ def dprint(*args, debug=False, pprinted=False, is_json=False, log_generator=None
         return None
 
     if is_json:
-
         if pprinted:
             if len(args) > 1:
                 output = []
                 for arg in args:
-                    output.append(dump_json(arg, **kwargs))
-                dumped_json = dump_json(output)
+                    output.append(dump_json(arg, to_string=True, **kwargs))
+                dumped_json = dump_json(output, to_string=True)
             else:
-                dumped_json = dump_json(args[0], **kwargs)
+                dumped_json = dump_json(args[0], to_string=True, **kwargs)
         else:
             if len(args) > 1:
                 output = []
                 for arg in args:
-                    output.append(dump_json(arg, pretty=False, **kwargs))
-                dumped_json = dump_json(output, pretty=False, **kwargs)
+                    output.append(dump_json(arg, to_string=True, pretty=False, **kwargs))
+                dumped_json = dump_json(output, to_string=True, pretty=False, **kwargs)
             else:
-                dumped_json = dump_json(args[0], pretty=False, **kwargs)
+                dumped_json = dump_json(args[0], to_string=True, pretty=False, **kwargs)
         dprint(dumped_json, pprinted=pprinted)
     elif pprinted:
         pprint(*args, **kwargs)

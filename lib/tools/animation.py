@@ -64,7 +64,7 @@ if __name__ == '__main__':
     converter = AnimationWriter(tmp_folder)
 
     # Debugging
-    cli_tools.dprint(os.getenv('PATH', as_json=True).split(';'))
+    cli_tools.dprint(os.getenv('PATH',).split(';'),  is_json=True)
 
     # Imperative Operations
     converter.to_mp4(os.path.join(output_folder, 'output_video.mp4'))

@@ -3,17 +3,16 @@ import os
 from PIL import Image, ImageDraw
 from tqdm import tqdm
 
-import lib.fractalizer.shapes as shapes
 # Our imports
 import lib.tools.files as file_tools
 
 
 class ImageManager:
-    def __init__(self, width=400, height=300):
+    def __init__(self, width=400, height=300, background_color="white"):
         self.width = width
         self.height = height
-        self.img = Image.new("RGB", (width, height), "white")
-        self.shapes = [shapes.Rectangle(width, height), shapes.Dot(width, height)]
+        self.img = Image.new("RGB", (width, height), background_color)
+        self.shapes = []
 
 
 class Simulation:
@@ -25,11 +24,8 @@ class Simulation:
 
     def step(self):
         img_copy = self.manager.img.copy()
-        draw = ImageDraw.Draw(img_copy)
         for shape in self.manager.shapes:
-            shape.move()
-            shape.apply_physics((self.manager.width, self.manager.height))
-            shape.draw(draw)
+            shape.draw()
         self.i += 1
         return img_copy
 
@@ -48,5 +44,5 @@ class Simulation:
 if __name__ == "__main__":
     file_tools.change_to_project_root()
     manager = ImageManager()
-    simulation = Simulation(manager)
-    simulation.run()
+    simulation = Simulation(manager, output_path="tmp/simulation")
+    simulation.run(save=True)

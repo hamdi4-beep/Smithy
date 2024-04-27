@@ -74,3 +74,12 @@ class CastErrorReport:
                         returned_str += f'  {k} : {v}\n'
 
         return returned_str
+
+
+class AnnotationError(Exception):
+    """
+    There is an issue with your annotated types
+    """
+
+    def __init__(self, docstring_type, annotated_type, parameter):
+        super().__init__(f"Conflict in doctring type <{docstring_type}> and annotated type <{annotated_type}> for parameter '{parameter}'")
