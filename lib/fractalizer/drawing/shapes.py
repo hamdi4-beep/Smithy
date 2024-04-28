@@ -1,3 +1,4 @@
+# TODO: Docstring
 from abc import ABC, abstractmethod
 
 from lib.fractalizer.drawing.stylesheet import OUTLINE_COLOR, FILL_COLOR, RADIUS
@@ -22,14 +23,14 @@ class Rectangle(Shape):
     Rectangle shape object.
     """
 
-    def __init__(self, x, y, width, height):
+    def __init__(self, x_coordinate, y_coordinate, width, height):
         """
         Initializes rectangle with given width and height.
         :param width: Width of the rectangle.
         :param height: Height of the rectangle.
         """
-        self.x = x
-        self.y = y
+        self.x = x_coordinate
+        self.y = y_coordinate
         self.width = width
         self.height = height
 

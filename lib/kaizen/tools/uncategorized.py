@@ -1,5 +1,6 @@
 import re
 
+from lib.tools.cli import dprint
 from lib.tools.exceptions import AnnotationError
 
 
@@ -39,10 +40,12 @@ def cast_argument(argument, annotation):
     If there's a ValueError, catch it and return the error string instead
     """
     try:
+        dprint("Casting argument:", argument, "To:", annotation.__name__)
         if argument is None:
             return annotation()
         else:
             # I prefer the explicit else
             return annotation(argument)
     except Exception as e:
+        dprint(e)
         return e

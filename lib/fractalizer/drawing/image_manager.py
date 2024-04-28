@@ -1,6 +1,4 @@
-from PIL import Image, ImageDraw
-
-from lib.fractalizer.drawing.shapes import Shape
+from PIL import Image
 
 
 class ImageManager:
@@ -10,11 +8,15 @@ class ImageManager:
     orientation and background color.
     """
 
-    def __init__(self, aspect_ratio="16:9", longest_side=1000, orientation="landscape",
+    def __init__(self, width=None, height=None, aspect_ratio="16:9", longest_side=1000, orientation="landscape",
                  background_color: str = "white"):
         self.shapes = []
-        self.width, self.height = self.calculate_dimensions(aspect_ratio, longest_side, orientation)
-        self.img = Image.new("RGB", (self.width, self.height), background_color)
+        if width and height:
+            self.dimensions = (width, height)
+        else:
+            self.dimensions = self.calculate_dimensions(aspect_ratio, longest_side, orientation)
+        self.width, self.height = self.dimensions
+        self.img = Image.new("RGB", (self.width, self.height), color=background_color)
 
     def calculate_dimensions(self, aspect_ratio: str, longest_side: int, orientation: str):
         """
@@ -29,15 +31,3 @@ class ImageManager:
             width = int(longest_side * ratio_parts[0] / ratio_parts[1])
         return width, height
 
-    def add_shape(self, shape: Shape):
-        """
-        Appends a shape to the list of shapes.
-        """
-        self.shapes.append(shape)
-
-    def draw(self, draw: ImageDraw.Draw):
-        """
-        Draws all the shapes on the image.
-        """
-        for shape in self.shapes:
-            shape.draw(draw)

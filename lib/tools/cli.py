@@ -9,7 +9,7 @@ from lib.tools.objects.serialization.json.ultra import UltraJsonSerializer
 def x_is_in_one_of_these_strings(x, list_of_strings):
     """
     It's a weird function name, but it does exactly what it says on the tin
-    Given a list of strings, it will check if x is in any of them
+    Given a list of strings, it will check if x_coordinate is in any of them
     :param x:
     :param list_of_strings:
     :return:

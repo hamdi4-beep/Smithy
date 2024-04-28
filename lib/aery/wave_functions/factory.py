@@ -1,7 +1,12 @@
 import numpy as np
+import spacy
+from matplotlib import pyplot as plt
+from scipy.special import airy
 
+from lib.aery.brainiac.brain import Brain
 from lib.aery.wave_functions.object import WaveFunction
 from lib.aery.wave_functions.utils import combine_wave_functions
+from lib.kaizen.decorators.main import kaizenify
 
 
 class WaveFunctionFactory:
@@ -10,9 +15,10 @@ class WaveFunctionFactory:
     powered by Aerys's Brain
     """
 
-    def __init__(self, number=10, personality="random", **kwargs):
+    @kaizenify
+    def __init__(self, number=100, personality="random", **kwargs):
         self.number = number
-        self.dna = DNA(WaveFunction(airy))
+        self.brain = Brain(WaveFunction(airy))
         self.operator = kwargs.get('operator')
 
     def __getitem__(self, index):
@@ -24,15 +30,37 @@ class WaveFunctionFactory:
             raise StopIteration
 
         wave_functions = self.get_wave_functions()
-        new_psi_function = combine_wave_functions(wave_functions, math_operator=self.operator)
-        return new_psi_function
+        new_wave_function = combine_wave_functions(wave_functions, math_operator=self.operator)
+        return new_wave_function
 
     def get_wave_functions(self):
-        number_of_functions = self.dna.choice(list(range(2, 5)))
+        number_of_functions = self.brain.choice(list(range(2, 5)))
         functions = [np.sin, np.cos]  # , np.tan, np.sinh, np.cosh, np.tanh]
         chosen_functions = []
         for i in range(number_of_functions):
-            chosen_functions.append(self.dna.choice(functions))
+            chosen_functions.append(self.brain.choice(functions))
 
         wave_functions = [WaveFunction(func) for func in chosen_functions]
         return wave_functions
+
+
+if __name__ == "__main__":
+    wave_functions = []
+
+    # load the spacy corpus
+    nlp = spacy.load("en_core_web_md")
+
+    wave_function_factory = WaveFunctionFactory()
+
+    for psi in wave_function_factory:
+        # Define the x_coordinate range of the wave function
+        x = np.linspace(-10, 10, 1000)
+
+        # Plot the wave function
+        plt.plot(x, psi(x))
+        plt.xlabel('x_coordinate')
+        plt.ylabel('psi(x_coordinate)')
+        plt.title('Complex Wave Function')
+        plt.show()
+
+        wave_functions.append(psi)

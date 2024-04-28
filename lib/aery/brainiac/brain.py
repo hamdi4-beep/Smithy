@@ -1,18 +1,20 @@
 import numpy as np
 
-from lib.aery.wave_functions import combine_wave_functions
+from lib.aery.wave_functions.utils import combine_wave_functions
 
 
 class Brain:
 
-    def __init__(self, psi_function, size=300):
-        self.psi_function = psi_function
+    def __init__(self, wave_function, size=300):
+        if wave_function is None:
+            raise ValueError('WaveFunction cannot be None')
+        self.wave_function = wave_function
         x = np.arange(size)
-        self.psi_values = self.psi_function(x)
+        self.psi_values = self.wave_function(x)
         self.psi_banana = self.normalize(self.PDF(self.psi_values))
 
     def evaluate(self, x):
-        self.psi_banana = self.normalize(self.PDF(self.psi_function(x)))
+        self.psi_banana = self.normalize(self.PDF(self.wave_function(x)))
 
     def PDF(self, psi_value):
         return np.abs(psi_value) ** 2
@@ -31,5 +33,5 @@ class Brain:
         return self.choice(list(range(start, end)))
 
     def combine(self, partner, fetus_size=10):
-        wave_function = combine_wave_functions((self.psi_function, partner.psi_function))
-        return DNA(wave_function)
+        wave_function = combine_wave_functions((self.wave_function, partner.wave_function))
+        return Brain(wave_function)

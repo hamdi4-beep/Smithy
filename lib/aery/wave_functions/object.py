@@ -19,7 +19,7 @@ class WaveFunction:
         self.w1 = self.chaos_number
         self.w2 = self.chaos_number
         self.w3 = self.chaos_number
-        self.mapping = mapping = {
+        self.mapping = {
             np.sin: self.func1,
             np.cos: self.func1,
             np.cosh: self.func2,
@@ -32,10 +32,11 @@ class WaveFunction:
         self.func = self.mapping.get(func)
         if func:
             self.wave_function = func
-
-        if not self.func:
+        elif kwargs.get('wave_functions'):
             self.func = combine_wave_functions(wave_functions=kwargs['wave_functions'], math_operator=operator.add)
             self.mapping[func] = self.func
+        else:
+            raise ValueError('No wave_functions specified')
 
     def func1(self, x):
         return self.A * self.wave_function(self.k * x + self.phi)

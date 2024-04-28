@@ -15,6 +15,7 @@ from tqdm import tqdm  # For progress bars
 
 # Our Imports
 import lib.tools.files as file_tools
+from lib.fractalizer.drawing.diagrams import ChaosScope
 from lib.fractalizer.drawing.image_manager import ImageManager
 
 
@@ -45,11 +46,20 @@ class Simulation:
 
 
 if __name__ == "__main__":
-    # Create an ImageManager2 instance
-    image_manager = ImageManager()
+    # Creating a ChaosScope instance
+    image_manager = ImageManager(longest_side=10_000, background_color="white")
+    chaos_scope = ChaosScope(image_manager=image_manager)
 
     # Create a Simulation instance
     simulation = Simulation(image_manager=image_manager)
+
+    # Generating the image
+    final_image = chaos_scope.generate_image()
+
+    # Display the generated image in PyCharm's built-in plot viewer
+    final_image.show("Chaos")
+
+
 
     # Run the simulation
     simulation.run(steps=1000, save=True)

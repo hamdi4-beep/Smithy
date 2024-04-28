@@ -9,8 +9,8 @@ if __name__ == "__main__":
     # Define simulation parameters
     width = 800  # replace with actual value
     height = 600  # replace with actual value
-    dx = 10  # displacement in x-axis
-    dy = 10  # displacement in y-axis
+    dx = 10  # displacement in x_coordinate-axis
+    dy = 10  # displacement in y_coordinate-axis
 
     # Create Actor instances
     x_start = random.randint(PADDING, width - PADDING)

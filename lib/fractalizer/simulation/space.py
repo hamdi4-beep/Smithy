@@ -10,7 +10,7 @@ class NDimensionalCoordinates:
             if isinstance(args[0], dict):
                 kwargs.update(args[0])
             elif isinstance(args[0], list):
-                dprint('Assuming first dimension is x')
+                dprint('Assuming first dimension is x_coordinate')
             else:
                 dprint(f"Args {args} are ambiguous, appending to the end of the dimension space")
 

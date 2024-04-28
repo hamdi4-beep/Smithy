@@ -3,15 +3,23 @@ import os
 from lib.tools.cli import dump_json
 
 
-def change_to_project_root():
+def find_project_root(absolute=False):
     current_dir = os.getcwd()  # Get the current working directory
+    start_dir = current_dir
     while current_dir != os.path.dirname(current_dir):  # Check if we are at the root
         if ".git" in os.listdir(current_dir):  # Check if .git directory is in the current directory
-            os.chdir(current_dir)  # Change to this directory if .git is found
-            print(f"Changed working directory to project root: {current_dir}")
-            return
+            print(f"Project root found: {current_dir}")
+            if not absolute:
+                return os.path.relpath(current_dir, start_dir)
+            else:
+                return current_dir
         current_dir = os.path.dirname(current_dir)  # Move up to the parent directory
     print("No .git directory found in any parent directories.")
+    return None
+
+
+def change_to_project_root():
+    os.chdir(find_project_root())
 
 
 def upsert_path(directory_path):
@@ -29,7 +37,7 @@ def quickwrite(data, filename, extension=None, directory_path='tmp', append=Fals
     filepath = os.path.join(directory_path, filename)
 
     if os.path.splitext(filename)[-1] == '.json':
-        dump_json(data, fp=filepath)
+        dump_json(data, path=directory_path, filename=filename)
     else:
         with open(filepath, 'w' if not append else 'a') as file:
             file.write(data)

@@ -49,7 +49,7 @@ class AnimationWriter:
             '-i', os.path.join(self.input_folder, '%03d.png'),  # Input path pattern
             '-vf', 'scale=320:-1:flags=lanczos',  # Scale and use Lanczos filter
             '-gifflags', '+transdiff',  # GIF options
-            '-y', output_file  # Output file
+            '-y_coordinate', output_file  # Output file
         ]
         subprocess.run(command, check=True)
         print(f"GIF created at {output_file}")

@@ -1,15 +1,19 @@
+# TODO: Make a docstring
+
 import ast
 import inspect
 import textwrap
 from functools import wraps
 
 from lib.kaizen.tools.uncategorized import get_docstring_parameter_types, check_annotation, cast_argument
+from lib.tools.cli import dprint
 from lib.tools.exceptions import CastErrorReport, ParameterValidationError
 from lib.tools.files import quickwrite
 from lib.tools.uncategorized import dictionary_in_list_matching_value
 
 
 def anneal_types(func):
+    # TODO: Docstring
     # Get the function's signature
     signature = inspect.signature(func)
     # Retrieve function docstring
@@ -20,6 +24,7 @@ def anneal_types(func):
 
     @wraps(func)
     def wrapper(*args, **kwargs):
+        # TODO: Docstring
         # Prepare containers for error reports
         cast_errors = {}
 
@@ -53,6 +58,7 @@ def anneal_types(func):
         # If there were casting errors, raise an exception with the report
         if cast_errors:
             cast_error_report = CastErrorReport(cast_errors)
+            dprint(cast_error_report)
             quickwrite(cast_error_report.report)
             raise ParameterValidationError(str(cast_error_report))
 
