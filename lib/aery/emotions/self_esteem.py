@@ -1,15 +1,16 @@
 import datetime
 import os
 import json
+import seaborn
 import matplotlib.pyplot as plt
 from collections import defaultdict, Counter
 from lib.aery.brainiac.vendor import BrainVendor
 from lib.tools.standard import *
 
-vendor = BrainVendor(os.path.join(absolute_project_root, 'tmp', 'brains'))
+vendor = BrainVendor(os.path.join(project_tmp_dir, 'brains'))
 num_samples = 100
 num_brains = 25
-report_file = os.path.join(absolute_project_root, 'rock_star_report.json')
+report_file = os.path.join(project_tmp_dir, 'rock_star_report.json')
 
 
 def rock_star(is_true=None):
@@ -56,9 +57,9 @@ def plot_graph():
         plt.plot(cumulative, label=brain)
 
     plt.xlabel('Runs')
-    plt.ylabel('Cumulative Rockstars Minus Not Rockstars')
+    plt.ylabel('Cumulative Postive Minus Negative Self Esteem Statements')
     plt.legend(loc='upper left')
-    plt.savefig(os.path.join(absolute_project_root,'tmp', f'rock_star_report-{datetime.datetime.now().second}.png'))
+    plt.savefig(os.path.join(project_tmp_dir, f'SelF-Esteem-Report-{datetime.datetime.now().second}.png'))
     plt.show()
 
 

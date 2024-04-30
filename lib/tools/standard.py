@@ -4,6 +4,7 @@ utility functions
 """
 try:
     import dill
+    import seaborn
     from tqdm import tqdm
     from lib.aery.aerys import Aerys
     from lib.aery.brainiac.factory import BrainFactory
@@ -15,6 +16,8 @@ try:
     import functools
     import numpy as np
     import string
+    seaborn.set_style('darkgrid')
+    seaborn.set_theme('dark')
     aerys = Aerys()
     chaos = BrainFactory(number_of_brains=1)[0]
     absolute_project_root = find_project_root(absolute=True)
@@ -22,6 +25,7 @@ try:
     brain_id = chaos.choice(os.listdir(brains_dir))
     brain_filepath = os.path.join(brains_dir, brain_id)
     dprint(f"Hi, I'm {brain_id[:-4]}, here for all your randomness needs!")
+    project_tmp_dir = os.path.join(absolute_project_root, 'tmp')
     with open(brain_filepath, 'rb') as f:
         chaos_helper = dill.load(f)
 except Exception as e:
