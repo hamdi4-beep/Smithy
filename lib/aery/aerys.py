@@ -7,7 +7,7 @@ from lib.aery.brainiac.brain import Brain
 from lib.aery.wave_functions.object import WaveFunction
 from lib.aery.wave_functions.utils import combine_wave_functions
 
-
+nlp = spacy.load("en_core_web_md")
 class Aerys:
     def __init__(self, name="Aerys"):
         # Define the constants
@@ -112,12 +112,13 @@ class AeryFactory:
         new_wave_function = combine_wave_functions(self.wave_functions, math_operator=self.operator)
         return new_wave_function
 
+chaos = Aerys().brain
+
 
 if __name__ == "__main__":
     wave_functions = []
     # load the spacy corpus
 
-    nlp = spacy.load("en_core_web_md")
     for psi in AeryFactory():
         # Define the x_coordinate range of the wave function
         x = np.linspace(-10, 10, 1000)

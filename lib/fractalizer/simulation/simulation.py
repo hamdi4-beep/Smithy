@@ -28,8 +28,9 @@ class Simulation:
 
     def step(self):
         img_copy = self.manager.img.copy()
-        draw = ImageDraw.Draw(img_copy)
-        self.manager.draw(draw)
+        # We don't need to simulate at arbitarily small intervals
+        # We just have to be able to introspect inside of them
+        # We also
         self.i += 1
         return img_copy
 
@@ -48,16 +49,9 @@ class Simulation:
 if __name__ == "__main__":
     # Creating a ChaosScope instance
     image_manager = ImageManager(longest_side=10_000, background_color="white")
-    chaos_scope = ChaosScope(image_manager=image_manager)
 
     # Create a Simulation instance
     simulation = Simulation(image_manager=image_manager)
-
-    # Generating the image
-    final_image = chaos_scope.generate_image()
-
-    # Display the generated image in PyCharm's built-in plot viewer
-    final_image.show("Chaos")
 
     # Run the simulation
     simulation.run(steps=1000, save=True)
