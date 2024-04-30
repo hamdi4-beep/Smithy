@@ -1,9 +1,9 @@
 import os
 
+import lib.tools.files as file_tools
 # Our imports
 from lib.tools.zots.dna import DNA
 from lib.tools.zots.template_renderer import TemplateRenderer
-import lib.tools.files as file_tools
 
 
 class Zot:
@@ -24,7 +24,6 @@ class Zot:
             file.write(self.render())
 
 
-
 if __name__ == "__main__":
     file_tools.change_to_project_root()
     # Example usage
@@ -41,4 +40,3 @@ if __name__ == "__main__":
     zot = Zot(template_renderer, zot_dna, output_filepath)
     zot.save()
     print(f"Rendered template written to '{filename}'.")
-

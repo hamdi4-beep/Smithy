@@ -1,4 +1,4 @@
-from lib.kaizen.decorators.main import kaizenify
+from lib.kaizen.decorators.kaizenify import kaizenify
 from lib.scanlogerator.decorators import validate_time_units
 
 

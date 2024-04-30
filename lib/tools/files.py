@@ -1,6 +1,6 @@
 import os
 
-from lib.tools.cli import dump_json
+from lib.tools.cli import dump_json, dprint
 
 
 def find_project_root(absolute=False):
@@ -8,13 +8,13 @@ def find_project_root(absolute=False):
     start_dir = current_dir
     while current_dir != os.path.dirname(current_dir):  # Check if we are at the root
         if ".git" in os.listdir(current_dir):  # Check if .git directory is in the current directory
-            print(f"Project root found: {current_dir}")
+            # dprint(f"Project root found: {current_dir}")
             if not absolute:
                 return os.path.relpath(current_dir, start_dir)
             else:
                 return current_dir
         current_dir = os.path.dirname(current_dir)  # Move up to the parent directory
-    print("No .git directory found in any parent directories.")
+    dprint("No .git directory found in any parent directories.")
     return None
 
 
@@ -28,6 +28,7 @@ def upsert_path(directory_path):
     elif not os.path.isdir(directory_path):
         os.makedirs(directory_path)
     return directory_path
+
 
 def quickwrite(data, filename, extension=None, directory_path='tmp', append=False):
     filename = filename if extension is None else f"{filename}.{extension}"

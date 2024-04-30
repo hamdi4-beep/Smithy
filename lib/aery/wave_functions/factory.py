@@ -6,7 +6,7 @@ from scipy.special import airy
 from lib.aery.brainiac.brain import Brain
 from lib.aery.wave_functions.object import WaveFunction
 from lib.aery.wave_functions.utils import combine_wave_functions
-from lib.kaizen.decorators.main import kaizenify
+from lib.kaizen.decorators.kaizenify import kaizenify
 
 
 class WaveFunctionFactory:

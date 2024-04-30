@@ -1,6 +1,6 @@
 from lib.fractalizer.drawing.image_manager import ImageManager
 from lib.fractalizer.simulation.space import NDimensionalCoordinates
-from lib.kaizen.decorators.main import kaizenify
+from lib.kaizen.decorators.kaizenify import kaizenify
 
 
 class Actor:

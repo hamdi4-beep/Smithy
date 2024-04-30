@@ -5,7 +5,7 @@ from lib.tools.uncategorized import letter_generator
 
 
 class NDimensionalCoordinates:
-    def __init__(self,*args, **kwargs):
+    def __init__(self, *args, **kwargs):
         if args:
             if isinstance(args[0], dict):
                 kwargs.update(args[0])

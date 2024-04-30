@@ -1,7 +1,7 @@
 import os
-from functools import lru_cache
 
-from lib.kaizen.decorators.main import kaizenify
+from lib.kaizen.decorators.kaizenify import kaizenify
+from lib.tools.cli import dprint
 
 
 class LocalFolder:
@@ -9,14 +9,15 @@ class LocalFolder:
     def __init__(self, path: str):
         self.path = path
         self.walk = os.walk(path)
+        self.name = os.path.basename(path)
 
     @kaizenify
-    @lru_cache
     def ls(self, list_all=False):
         """
         ls = list
         :return: (directories, files)
         """
+        dprint("Lsting", self.path)
         directories = []
         files = []
         items_list = os.listdir()

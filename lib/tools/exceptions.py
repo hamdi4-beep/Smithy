@@ -1,6 +1,7 @@
 import traceback
 from collections import defaultdict, Counter
 
+
 class InvalidParameterCombinationException(Exception):
     """Exception raised when the combination of parameters is invalid."""
 
@@ -26,8 +27,9 @@ class CastErrorReport:
 
     def generate_report(self):
         report = defaultdict(list)
-        for ex in self.exceptions:
-            trace_list = traceback.extract_tb(ex.__traceback__)
+        print(f"Exceptions:{list(self.exceptions.values())}")
+        for fully_qualified_name, exception in self.exceptions.items():
+            trace_list = traceback.extract_tb(exception.__traceback__)
             traceback_details = []
             for trace in trace_list:
                 file = trace.filename
@@ -43,9 +45,9 @@ class CastErrorReport:
                 })
 
             # Add to report
-            report[type(ex).__name__].append({
-                'type': type(ex).__name__,
-                'message': str(ex),
+            report[type(exception).__name__].append({
+                'type': type(exception).__name__,
+                'message': str(exception),
                 'traceback_details': traceback_details
             })
 
@@ -82,4 +84,5 @@ class AnnotationError(Exception):
     """
 
     def __init__(self, docstring_type, annotated_type, parameter):
-        super().__init__(f"Conflict in doctring type <{docstring_type}> and annotated type <{annotated_type}> for parameter '{parameter}'")
+        super().__init__(
+            f"Conflict in doctring type <{docstring_type}> and annotated type <{annotated_type}> for parameter '{parameter}'")

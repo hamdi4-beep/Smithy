@@ -25,6 +25,7 @@ def track_io(func, table_manager=IOTableManager):
     table_manager = table_manager()
     db_manager = table_manager.db_manager
     io_types_table = table_manager.io_types_table
+
     # This function marks the inner function to be tracked wrt input/output types
     @wraps(func)
     def wrapper(*args, **kwargs):

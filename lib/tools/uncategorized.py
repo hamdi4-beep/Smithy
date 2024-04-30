@@ -1,5 +1,6 @@
 import string
 
+
 def dictionary_in_list_matching_value(target_value, dictionary_list, item_key='var'):
     """
     Generator
@@ -18,7 +19,7 @@ def dictionary_in_list_matching_value(target_value, dictionary_list, item_key='v
     yield next((item for item in dictionary_list if item[item_key] == target_value), None)
 
 
-def letter_generator(letter:str, exclusion_list:str):
+def letter_generator(letter: str, exclusion_list: str):
     alphabet = string.ascii_lowercase
     start_index = alphabet.index(letter.lower())
     # We use a while loop rather than a for loop

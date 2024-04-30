@@ -2,7 +2,7 @@ import os
 import subprocess
 
 import lib.tools.files as file_tools
-from lib.kaizen.decorators.main import kaizenify
+from lib.kaizen.decorators.kaizenify import kaizenify
 
 
 class AnimationWriter:

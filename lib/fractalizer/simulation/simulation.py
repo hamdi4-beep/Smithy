@@ -59,7 +59,5 @@ if __name__ == "__main__":
     # Display the generated image in PyCharm's built-in plot viewer
     final_image.show("Chaos")
 
-
-
     # Run the simulation
     simulation.run(steps=1000, save=True)

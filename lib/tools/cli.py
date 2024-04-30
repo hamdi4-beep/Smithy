@@ -110,7 +110,8 @@ def dump_json(dictionary_object, pretty=True, filename=None, path=None, to_strin
             "One of (filename and path) or (to_string) must be truthy")
 
 
-def dprint(*args, debug=False, pprinted=False, is_json=False, log_generator=None, log_directory=None, **kwargs):
+def dprint(*args, debug=False, pprinted=False, is_json=False, indent=2, log_generator=None, log_directory=None,
+           **kwargs):
     """
     (Debug-Print)
     When you want to print, but only when we're debugging. Not in production
@@ -129,22 +130,13 @@ def dprint(*args, debug=False, pprinted=False, is_json=False, log_generator=None
         return None
 
     if is_json:
-        if pprinted:
-            if len(args) > 1:
-                output = []
-                for arg in args:
-                    output.append(dump_json(arg, to_string=True, **kwargs))
-                dumped_json = dump_json(output, to_string=True)
-            else:
-                dumped_json = dump_json(args[0], to_string=True, **kwargs)
+        if len(args) > 1:
+            output = []
+            for arg in args:
+                output.append(dump_json(arg, to_string=True, indent=indent, **kwargs))
+            dumped_json = dump_json(output, to_string=True, indent=indent, **kwargs)
         else:
-            if len(args) > 1:
-                output = []
-                for arg in args:
-                    output.append(dump_json(arg, to_string=True, pretty=False, **kwargs))
-                dumped_json = dump_json(output, to_string=True, pretty=False, **kwargs)
-            else:
-                dumped_json = dump_json(args[0], to_string=True, pretty=False, **kwargs)
+            dumped_json = dump_json(args[0], to_string=True, indent=indent, **kwargs)
         dprint(dumped_json, pprinted=pprinted)
     elif pprinted:
         pprint(*args, **kwargs)

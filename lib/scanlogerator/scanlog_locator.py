@@ -1,6 +1,6 @@
 import os
 
-from lib.kaizen.decorators.main import kaizenify
+from lib.kaizen.decorators.kaizenify import kaizenify
 from lib.tools.cli import dprint
 
 ROOT_DIR = r"E:\Dropbox\Jordyn\code\TheCrafterBrain\var"

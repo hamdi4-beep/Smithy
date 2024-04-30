@@ -1,9 +1,6 @@
 from functools import wraps
 
-from lib.kaizen.decorators.main import kaizenify
-
-
-class NotImplementedError(Exception):
+from lib.kaizen.decorators.kaizenify import kaizenify
 
 
 def validate_time_units(func):

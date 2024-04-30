@@ -30,4 +30,3 @@ class ImageManager:
             height = longest_side
             width = int(longest_side * ratio_parts[0] / ratio_parts[1])
         return width, height
-
