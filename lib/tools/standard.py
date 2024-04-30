@@ -16,8 +16,7 @@ try:
     import functools
     import numpy as np
     import string
-    seaborn.set_style('darkgrid')
-    seaborn.set_theme('dark')
+    seaborn.set_theme(context='poster', style='darkgrid')
     aerys = Aerys()
     chaos = BrainFactory(number_of_brains=1)[0]
     absolute_project_root = find_project_root(absolute=True)
