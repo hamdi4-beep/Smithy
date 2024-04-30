@@ -132,37 +132,47 @@ if __name__ == "__main__":
     a_list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
     b_list = ["a", "b", "c", "d"]
 
+    a_list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    b_list = ["a", "b", "c", "d"]
+
     # Test PowerSet
     print("\nTesting PowerSet:")
     powerset = PowerSet(a_list[:3])  # Let's test with the first 3 elements
     num_powersets = chaos.randint(1, len(powerset))
-    for i in range(num_powersets):
+    for i in chaos.range(powerset, num_powersets):
         print(f"PowerSet Index {i}: ", list(powerset[i]))
 
-    # Test Combinations
-    print("\nTesting Combinations:")
-    combinations = Combinations(a_list, 3)
-    num_combinations = chaos.randint(1, len(combinations))
-    for i in range(num_combinations):
-        print(f"Combinations Index {i}: ", list(combinations[i]))
+    # Test PowerSet
+print("\nTesting PowerSet:")
+powerset = PowerSet(a_list[:3])  # Tests with the first 3 elements
+num_powersets = chaos.randint(1, len(powerset))
+for i in chaos.range(powerset, num_powersets):
+    print(f"PowerSet Index {i}: ", list(powerset[i]))
 
-    # Test Permutations
+# Test Combinations
+print("\nTesting Combinations:")
+combinations = Combinations(a_list, 3)
+num_combinations = chaos.randint(1, len(combinations))
+for i in chaos.range(combinations, num_combinations):
+    print(f"Combinations Index {i}: ", list(combinations[i]))
+
+# Test Permutations
 print("\nTesting Permutations:")
-permutations = Permutations(a_list[:3])  # Let's test with the first 3 elements
+permutations = Permutations(a_list[:3])  # Tests with the first 3 elements
 num_permutations = chaos.randint(1, len(permutations))
-for i in range(num_permutations):
+for i in chaos.range(permutations, num_permutations):
     print(f"Permutations Index {i}: ", list(permutations[i]))
 
 # Test Cartesian product
 print("\nTesting CartesianProduct:")
 cartesian_product = CartesianProduct(a_list[:3], b_list)  # first 3 elements of a_list and b_list
 num_cartesian_product = chaos.randint(1, len(cartesian_product))
-for i in range(num_cartesian_product):
+for i in chaos.range(cartesian_product, num_cartesian_product):
     print(f"CartesianProduct Index {i}: ", list(cartesian_product[i]))
 
 # Test K-PERMUTATIONS
 print("\nTesting K-Permutations:")
 k_permutations = KPermutations(b_list, 2)  # all 2-length permutations from b_list
 num_k_permutations = chaos.randint(1, len(k_permutations))
-for i in range(num_k_permutations):
+for i in chaos.range(k_permutations, num_k_permutations):
     print(f"K-Permutations Index {i}: ", list(k_permutations[i]))

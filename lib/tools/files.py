@@ -1,4 +1,7 @@
 import os
+import pickle
+
+import dill
 
 from lib.tools.cli import dump_json, dprint
 
@@ -36,9 +39,12 @@ def quickwrite(data, filename, extension=None, directory_path='tmp', append=Fals
     if not os.path.exists(directory_path):
         upsert_path(directory_path)
     filepath = os.path.join(directory_path, filename)
-
-    if os.path.splitext(filename)[-1] == '.json':
+    file_extension = os.path.splitext(filename)[-1]
+    if file_extension == '.json':
         dump_json(data, path=directory_path, filename=filename)
+    elif file_extension == '.pkl':
+        with open(filepath, 'wb') as f:  # Overwrites any existing file.
+            dill.dump(data, f, pickle.HIGHEST_PROTOCOL)
     else:
         with open(filepath, 'w' if not append else 'a') as file:
             file.write(data)

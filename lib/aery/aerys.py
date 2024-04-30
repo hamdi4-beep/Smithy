@@ -68,11 +68,18 @@ class Aerys:
         return kinetic_energy + time_evolution
 
     def propagate(self, time):
+        # Ensure time does not exceed the size of psi_values array
+        time = time % self.psi_values.shape[0]
         # Evolve the wavefunction in time
         t = time * self.dt
         TDSE_value = self.TDSE(self.psi, t)
         # print(TDSE_value)
-        self.psi_values[time, 1:-1] = self.psi(self.base_vector)[1:-1] + TDSE_value * self.dt
+        # Calculate new wave function values
+        psi_base_values = self.psi(self.base_vector)[1:-1]
+        new_psi_values = psi_base_values + TDSE_value * self.dt
+
+        # Update wave function values in our array for the given time
+        self.psi_values[time, 1:-1] = new_psi_values
 
 
 class AeryFactory:
@@ -112,7 +119,7 @@ class AeryFactory:
         new_wave_function = combine_wave_functions(self.wave_functions, math_operator=self.operator)
         return new_wave_function
 
-chaos = Aerys().brain
+aerys = Aerys()
 
 
 if __name__ == "__main__":
