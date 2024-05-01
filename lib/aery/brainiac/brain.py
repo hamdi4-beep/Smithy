@@ -1,7 +1,14 @@
-from typing import Callable, List, Union, Optional, Iterable, Tuple, Any, Iterator
-import numpy as np
 import itertools
+import os
+import random
+import string
+from typing import Callable, List, Union, Optional, Iterable, Tuple, Any, Iterator
+
+import numpy as np
+import spacy
+
 from lib.aery.wave_functions.utils import combine_wave_functions
+from lib.tools.files import find_project_root
 
 
 class Brain:
@@ -23,6 +30,12 @@ class Brain:
         >>> print(brain.evaluate(1))  # Evaluate the wave function at a point
         >>> print(brain.choice([1,2,3,4,5]))  # Make a probabilistic choice from a list
     """
+    nlp = spacy.load('en_core_web_md')
+    names_path = os.path.join(find_project_root(absolute=False), 'var', 'names-first.txt')
+    with open(names_path, 'r') as f:
+        names = f.read().splitlines()
+    alphanumeric = string.ascii_uppercase + string.ascii_letters
+
 
     def __init__(self, wave_function: Callable[[float], float], size: int = 300) -> None:
         if wave_function is None:
@@ -31,6 +44,11 @@ class Brain:
         x = np.arange(size)
         self.psi_values = self.wave_function(x)
         self.psi_banana = self.normalize(self.PDF(self.psi_values))
+        self.brain_id = ''.join([random.choice(self.alphanumeric) for _ in range(4)])
+        self.name = f'{random.choice(self.names)}-{self.brain_id}'
+
+    def read_text(self, text):
+        self.evaluate(self.nlp(text).vector)
 
     def evaluate(self, x: float) -> None:
         self.psi_banana = self.normalize(self.PDF(self.wave_function(x)))

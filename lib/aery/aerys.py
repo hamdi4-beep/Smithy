@@ -7,8 +7,9 @@ from lib.aery.brainiac.brain import Brain
 from lib.aery.wave_functions.object import WaveFunction
 from lib.aery.wave_functions.utils import combine_wave_functions
 
-nlp = spacy.load("en_core_web_md")
+
 class Aerys:
+    nlp = spacy.load("en_core_web_md")
     def __init__(self, name="Aerys"):
         # Define the constants
         self.name = name
@@ -26,7 +27,7 @@ class Aerys:
         # Set up the grid
         N = 300  # Number of grid points
         x = np.linspace(0, self.L, N)
-        self.base_vector = nlp(self.name).vector
+        self.base_vector = self.nlp(self.name).vector
         self.dx = x[1] - x[0]
         self.dt = 0.01  # Time step
 

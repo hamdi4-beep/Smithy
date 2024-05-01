@@ -1,24 +1,24 @@
-from lib.aery.emotions.self_esteem import rock_star
-from lib.tools.standard import *
+from tqdm import tqdm
+
+from lib.tools.files import make_path_exist, relative_project_temp_path, quickwrite
+
+try:
+    from lib.tools.standard import chaos_helper
+except ImportError:
+    print("Could not import chaos_helper")
 
 if __name__ == "__main__":
-    change_to_project_root()
-    num_brains_to_mint = 12
+    directory_path = make_path_exist(relative_project_temp_path(), 'brains')
+    num_brains_to_mint = 12 * 8
     brain_ids = []
     for i in tqdm(range(num_brains_to_mint)):
         try:
-            alphanumeric = string.ascii_uppercase + string.ascii_letters
-            brain_id = ''.join([x for x in chaos_helper.samples(alphanumeric, num_samples=4)])
-            chaos_helper.name = brain_id
-            quickwrite(chaos_helper, f'brian-{brain_id}.pkl', directory_path='tmp/brains/')
+            quickwrite(chaos_helper, f'{chaos_helper.name}.pkl', directory_path=directory_path)
+            brain_ids.append(chaos_helper.brain_id)
         except NameError as e:
             from lib.aery.brainiac.factory import BrainFactory
             print("chaos_helper is not defined, starting from scratch")
             chaos = BrainFactory(number_of_brains=1)[0]
-            alphanumeric = string.ascii_uppercase+string.ascii_letters
-            brain_id = ''.join([x for x in chaos.samples(alphanumeric, num_samples=4)])
-            chaos.name = brain_id
-            quickwrite(chaos, f'brian-{brain_id}.pkl', directory_path='tmp/brains/')
-        brain_ids.append(brain_id)
-    dprint(brain_ids)
-
+            quickwrite(chaos, f'{chaos.name}.pkl', directory_path=directory_path)
+            brain_ids.append(chaos.brain_id)
+    print(brain_ids)

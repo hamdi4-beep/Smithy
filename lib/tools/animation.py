@@ -1,8 +1,7 @@
-import os
 import subprocess
 
-import lib.tools.files as file_tools
 from lib.kaizen.decorators.kaizenify import kaizenify
+from lib.tools.standard import *
 
 
 class AnimationWriter:
@@ -27,7 +26,7 @@ class AnimationWriter:
         command = [
             'ffmpeg',
             '-framerate', str(self.input_framerate),  # Frame rate
-            '-i', os.path.join(self.input_folder, '%03d.png'),  # Input path pattern, expects 3-digit numbers
+            '-i', os.path.join(self.input_folder, 'image%04d.png'),  # Input path pattern, expects 3-digit numbers
             '-c:v', 'libx264',  # Video codec
             '-r', str(self.output_framerate),  # Output frame rate
             '-pix_fmt', 'yuv420p',  # Pixel format
@@ -46,10 +45,10 @@ class AnimationWriter:
         command = [
             'ffmpeg',
             '-framerate', str(self.input_framerate),  # Frame rate
-            '-i', os.path.join(self.input_folder, '%03d.png'),  # Input path pattern
+            '-i', os.path.join(self.input_folder, 'image%04d.png'),  # Input path pattern
             '-vf', 'scale=320:-1:flags=lanczos',  # Scale and use Lanczos filter
             '-gifflags', '+transdiff',  # GIF options
-            '-y_coordinate', output_file  # Output file
+            output_file  # Output file
         ]
         subprocess.run(command, check=True)
         print(f"GIF created at {output_file}")
@@ -58,17 +57,20 @@ class AnimationWriter:
 if __name__ == '__main__':
     DEBUG = True
     # File Operations
-    file_tools.change_to_project_root()
-    simulation_image_folder = 'tmp\\simulation'
-    output_folder = os.path.join('tmp', 'animations')
-    file_tools.upsert_path(output_folder)
+    simulation_image_folder = os.path.join(relative_project_temp_path(), 'simulation', 'waveforms',
+                                           str(chaos_helper.randint(0, 10)))
+    while not os.path.isdir(simulation_image_folder):
+        simulation_image_folder = os.path.join(relative_project_temp_path(), 'simulation', 'waveforms',
+                                               str(chaos_helper.randint(0, 10)))
+    output_folder = make_path_exist(relative_project_temp_path(), 'animations')
 
     # Object Setup
-    converter = AnimationWriter(simulation_image_folder)
+    converter = AnimationWriter(simulation_image_folder, output_framerate=chaos_helper.randint(3, 24))
 
     # Debugging
     # cli_tools.dprint(os.getenv('PATH',).split(';'),  is_json=True)
 
     # Imperative Operations
-    converter.to_mp4(os.path.join(output_folder, 'output_video.mp4'))
-    converter.to_gif(os.path.join(output_folder, 'output_gif.gif'))
+    current_time = datetime.datetime.now().strftime(not_isoformat)
+    converter.to_mp4(os.path.join(output_folder, f'output_video-{current_time}.mp4'))
+    # converter.to_gif(os.path.join(output_folder, f'output_gif-{current_time}.gif'))

@@ -1,32 +1,48 @@
 """
-Creates an extended default namespace so we don't always have to be importing our
+Creates an extended default namespace, so we don't always have to be importing our
 utility functions
 """
+
 try:
     import dill
     import seaborn
     from tqdm import tqdm
-    from lib.aery.aerys import Aerys
     from lib.aery.brainiac.factory import BrainFactory
+    from lib.aery.brainiac.vendor import BrainVendor
     from lib.kaizen.decorators.kaizenify import kaizenify
     from lib.tools.cli import dprint
-    from lib.tools.files import change_to_project_root, quickwrite, find_project_root
+    from lib.tools.files import (change_to_project_root,
+                                 quickwrite, find_project_root,
+                                 make_path_exist, dump_json,
+                                 relative_project_temp_path,
+                                 relative_project_env_path)
     from collections import defaultdict, namedtuple, OrderedDict, Counter
     import os
     import functools
     import numpy as np
     import string
+    import time
+    from matplotlib import pyplot as plt
+    from dotenv import load_dotenv
+    import datetime
+
+    not_isoformat = "%Y-%m-%dT%H.%M.%S.ms%f"
     seaborn.set_theme(context='poster', style='darkgrid')
-    aerys = Aerys()
     chaos = BrainFactory(number_of_brains=1)[0]
     absolute_project_root = find_project_root(absolute=True)
     brains_dir = os.path.join(absolute_project_root, 'tmp', 'brains')
-    brain_id = chaos.choice(os.listdir(brains_dir))
-    brain_filepath = os.path.join(brains_dir, brain_id)
-    dprint(f"Hi, I'm {brain_id[:-4]}, here for all your randomness needs!")
-    project_tmp_dir = os.path.join(absolute_project_root, 'tmp')
-    with open(brain_filepath, 'rb') as f:
-        chaos_helper = dill.load(f)
+    if os.path.exists(brains_dir):
+        brain_id = chaos.choice(os.listdir(brains_dir))
+        brain_filepath = os.path.join(brains_dir, brain_id)
+        dprint(f"Hi, I'm {brain_id[:-4]}, here for all your randomness needs!")
+        project_tmp_dir = os.path.join(absolute_project_root, 'tmp')
+        with open(brain_filepath, 'rb') as f:
+            chaos_helper = dill.load(f)
+    else:
+        print(f"Hi, I'm Chaos, I'm new!")
+        chaos_helper = chaos
+    dotenv_path = os.path.join(relative_project_env_path(), '.env-dev')
+    load_dotenv(dotenv_path)
 except Exception as e:
     print(e)
     print("Something went wrong trying to load the extended standard library")
