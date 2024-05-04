@@ -16,7 +16,8 @@ class GravitationalForce(Force):
     G = 6.67430e-11  # Gravitational constant
 
     def calculate(self, body1, body2):
-        distance = np.linalg.norm(body2['position'] - body1['position'])
+        body_position_diference = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(body_position_diference.to_numpy())
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero
         force_magnitude = self.G * body1['mass'] * body2['mass'] / distance ** 2

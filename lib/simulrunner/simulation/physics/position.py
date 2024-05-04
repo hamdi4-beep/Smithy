@@ -4,7 +4,6 @@ import string
 import numpy as np
 
 from lib.tools.cli import dprint
-from lib.tools.uncategorized import letter_generator
 
 
 class NDimensionalCoordinates:
@@ -35,14 +34,43 @@ class NDimensionalCoordinates:
         # Update with keyword arguments if any
         self.data.update(kwargs)
 
-        self.alphabet = string.ascii_lowercase
-        self.data = kwargs
-        highest_letter = self.alphabet[self.find_highest_dimension()]
-        for i, letter in enumerate(letter_generator(highest_letter)):
-            if i >= len(args):
-                # Letter generator is infinite
-                break
-            self.data[letter] = args[i]
+    def to_numpy(self):
+        """
+        Convert the NDimensionalCoordinates data to a NumPy array.
+        Assumes the dimensions are ordered alphabetically.
+        """
+        # Extract the values ordered by dimension keys sorted alphabetically
+        ordered_keys = sorted(self.data.keys())
+        values = [self.data[key] for key in ordered_keys]
+        return np.array(values)
+
+    @classmethod
+    def from_numpy(cls, array, dimension_names=None):
+        """
+        Create NDimensionalCoordinates from a NumPy array with optionally specified dimension names.
+        Auto-fills missing dimension names alphabetically starting from the last provided name or 'x' if none are provided.
+
+        Parameters:
+        array (np.ndarray): The NumPy array to convert.
+        dimension_names (list of str, optional): The names of the dimensions corresponding to the array elements.
+        """
+        if dimension_names is None:
+            # Start dimension names from 'x' if none are provided
+            dimension_names = [chr(ord('x') + i) for i in range(len(array))]
+        else:
+            # Calculate missing dimension count
+            missing_count = len(array) - len(dimension_names)
+            if missing_count > 0:
+                # Start filling dimension names from the last provided name's successor
+                last_provided = dimension_names[-1]
+                start_index = string.ascii_lowercase.index(last_provided[-1]) + 1
+                additional_names = [chr(start_index + i) for i in range(missing_count)]
+                dimension_names += additional_names
+
+        # Create a dictionary from the dimension names and array elements
+        data = dict(zip(dimension_names, array))
+        return cls(data)
+
 
     def find_highest_dimension(self):
         dimension_registry = [string.ascii_lowercase.index(x) for x in self.data]
@@ -165,4 +193,9 @@ class NDimensionalCoordinates:
         return NDimensionalCoordinates({k: self[k] * other[k] for k in self.data if k in other.data})
 
     def __truediv__(self, other):
-        raise NotImplementedError('Division will be supported later')
+        if isinstance(other, (int, float)):  # Scalar division
+            return NDimensionalCoordinates({k: v / other for k, v in self.data.items()})
+        elif isinstance(other, NDimensionalCoordinates):  # Canonical division
+            return NDimensionalCoordinates({k: self.data.get(k, 0) / other.data.get(k, 1) for k in self.data})
+        else:
+            raise TypeError(f"Unsupported operand type for /: 'NDimensionalCoordinates' and '{type(other).__name__}'")
