@@ -20,7 +20,7 @@ class PositionComputer:
     @property
     def position(self):
         delta = self.delta_computer(self.state)
-        position = self.last_position - delta  # needs to implement subtraction between NDimensionalCoordinates in order to perform this operation
+        position = self.last_position - delta  # needs to implement subtraction between Derek in order to perform this operation
         self.last_position = position
         self.state = position
         return position
@@ -30,7 +30,7 @@ class PositionComputer:
             return other + self  # Implement addition logic in DeltaComputer
         elif isinstance(other, PositionComputer):
             # Create new PositionComputer with newly calculated position
-            new_position = self.position + other.position  # Needs + operator in NDimensionalCoordinates
+            new_position = self.position + other.position  # Needs + operator in Derek
             new_position_computer = PositionComputer(self.node, self.delta_computer, new_position)
             return new_position_computer
         else:
@@ -40,7 +40,7 @@ class PositionComputer:
         if isinstance(other, DeltaComputer):
             return other - self  # Implement subtraction logic in DeltaComputer
         elif isinstance(other, PositionComputer):
-            new_position = self.position - other.position  # Needs - operator in NDimensionalCoordinates
+            new_position = self.position - other.position  # Needs - operator in Derek
             new_position_computer = PositionComputer(self.node, self.delta_computer, new_position)
             return new_position_computer
         else:

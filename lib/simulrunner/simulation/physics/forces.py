@@ -22,7 +22,7 @@ class GravitationalForce(Force):
             return np.zeros(3)  # Avoid division by zero
         force_magnitude = self.G * body1['mass'] * body2['mass'] / distance ** 2
         force_direction = (body2['position'] - body1['position']) / distance
-        return force_magnitude * force_direction
+        return force_direction * force_magnitude
 
 
 class ElectromagneticForce(Force):
@@ -34,7 +34,7 @@ class ElectromagneticForce(Force):
             return np.zeros(3)  # Avoid division by zero to prevent infinite forces
         force_magnitude = self.k * body1['charge'] * body2['charge'] / distance ** 2
         force_direction = (body2['position'] - body1['position']) / distance
-        return force_magnitude * force_direction
+        return force_direction * force_magnitude
 
 
 class SpringForce(Force):

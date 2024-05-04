@@ -1,6 +1,6 @@
 import numpy as np
 
-from lib.simulrunner.simulation.physics.position import NDimensionalCoordinates
+from lib.simulrunner.simulation.physics.position import Derek
 
 
 class Momentum:
@@ -17,7 +17,7 @@ class Momentum:
             Speed of light in vacuum (in meters per second).
         """
         self.mass = mass
-        self.velocity = NDimensionalCoordinates(velocity)
+        self.velocity = Derek(velocity)
         self.c = c  # Speed of light
 
     def __repr__(self):
@@ -64,4 +64,4 @@ class Momentum:
         if np.linalg.norm(w) >= self.c:
             w = w / np.linalg.norm(w) * (self.c - 1e-10)  # Limit to slightly below c
 
-        self.velocity = NDimensionalCoordinates(w)
+        self.velocity = Derek(w)

@@ -1,11 +1,11 @@
 from lib.simulrunner.simulation.physics.momentum import Momentum
-from lib.simulrunner.simulation.physics.position import NDimensionalCoordinates
+from lib.simulrunner.simulation.physics.position import Derek
 
 
 class PhysicsBody:
     def __init__(self, mass, position, velocity, charge=0):
         self.mass = mass
-        self.position = NDimensionalCoordinates(position)
+        self.position = Derek(position)
         self.momentum = Momentum(mass, velocity)
         self.charge = charge
 

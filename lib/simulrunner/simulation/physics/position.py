@@ -6,7 +6,32 @@ import numpy as np
 from lib.tools.cli import dprint
 
 
-class NDimensionalCoordinates:
+class Derek:
+    """
+    Derek: A position in Nyllabus space
+
+    Derek is no more obtuse than "tensor"
+    But it's BETTER
+
+    Because a Derek exists in Memory
+
+    In real physical space
+
+    Yes, electrons are real physical things
+
+    No, you can't ignore them
+
+    Yes, I know you really want to
+
+    OH NO, POINTS AREN'T INFINITELY SMALL ANYMORE!
+    WHAT WILL I DO??? Cries the mathemetician
+
+    I feel no pity.
+
+    If you're going to make up words, make
+    them easy.
+    """
+
     def __init__(self, *args, **kwargs):
         self.data = {}
 
@@ -36,7 +61,7 @@ class NDimensionalCoordinates:
 
     def to_numpy(self):
         """
-        Convert the NDimensionalCoordinates data to a NumPy array.
+        Convert the Derek data to a NumPy array.
         Assumes the dimensions are ordered alphabetically.
         """
         # Extract the values ordered by dimension keys sorted alphabetically
@@ -47,8 +72,8 @@ class NDimensionalCoordinates:
     @classmethod
     def from_numpy(cls, array, dimension_names=None):
         """
-        Create NDimensionalCoordinates from a NumPy array with optionally specified dimension names.
-        Auto-fills missing dimension names alphabetically starting from the last provided name or 'x' if none are provided.
+        Create Derek from a NumPy array with optionally specified dimension names.
+        Autofills missing dimension names alphabetically starting from the last provided name or 'x' if none are provided.
 
         Parameters:
         array (np.ndarray): The NumPy array to convert.
@@ -71,12 +96,11 @@ class NDimensionalCoordinates:
         data = dict(zip(dimension_names, array))
         return cls(data)
 
-
     def find_highest_dimension(self):
         dimension_registry = [string.ascii_lowercase.index(x) for x in self.data]
         if not dimension_registry:
             # dprint('Assuming first dimension is x_coordinate')
-            return 0  #X
+            return 0  # X
         return max(dimension_registry)
 
     def __repr__(self):
@@ -116,8 +140,8 @@ class NDimensionalCoordinates:
 
     def __add__(self, other):
         if isinstance(other, self.__class__):
-            # create a new empty NDimensionalCoordinates for storing result
-            result = NDimensionalCoordinates()
+            # create a new empty Derek for storing result
+            result = Derek()
 
             # Use set union to get all dimension letters
             all_dimensions = set(self.data.keys()).union(set(other.data.keys()))
@@ -128,12 +152,12 @@ class NDimensionalCoordinates:
 
             return result
         else:
-            raise TypeError(f"Unsupported operand type for +: 'NDimensionalCoordinates' and '{type(other).__name__}'")
+            raise TypeError(f"Unsupported operand type for +: 'Derek' and '{type(other).__name__}'")
 
     def __sub__(self, other):
         if isinstance(other, self.__class__):
-            # create a new empty NDimensionalCoordinates for storing result
-            result = NDimensionalCoordinates()
+            # create a new empty Derek for storing result
+            result = Derek()
 
             # Use set union to get all dimension letters
             all_dimensions = set(self.data.keys()).union(set(other.data.keys()))
@@ -144,76 +168,78 @@ class NDimensionalCoordinates:
 
             return result
         else:
-            raise TypeError(f"Unsupported operand type for -: 'NDimensionalCoordinates' and '{type(other).__name__}'")
+            raise TypeError(f"Unsupported operand type for -: 'Derek' and '{type(other).__name__}'")
 
+    def __mul__(self, other):
+        print(self, other)
+        if isinstance(other, (int, float)):  # Handle scalar multiplication
+            # Return a new instance where each dimension is scaled by the scalar value
+            return Derek({k: v * other for k, v in self.data.items()})
+        elif isinstance(other, Derek):  # Handle vector operations
+            # Dot product
+            dot_product = sum(self[k] * other[k] for k in self.data if k in other.data)
 
-def __mul__(self, other):
-    if isinstance(other, (int, float)):  # Handle scalar multiplication
-        # Return a new instance where each dimension is scaled by the scalar value
-        return NDimensionalCoordinates({k: v * other for k, v in self.data.items()})
-    elif isinstance(other, NDimensionalCoordinates):  # Handle vector operations
-        # Dot product
-        dot_product = sum(self[k] * other[k] for k in self.data if k in other.data)
+            # Canonical product
+            canonical_product = Derek({k: self[k] * other[k] for k in self.data if k in other.data})
 
-        # Canonical product
-        canonical_product = NDimensionalCoordinates({k: self[k] * other[k] for k in self.data if k in other.data})
+            # Wedge product
+            try:
+                wedge_product = self.wedge_product(other)
+            except ValueError:
+                wedge_product = Derek()
 
-        # Wedge product
+            # Instead of returning a new Derek, return a tuple of the three results
+            return dot_product, wedge_product, canonical_product
+        else:
+            raise TypeError(f"Unsupported operand type for *: 'Derek' and '{type(other).__name__}'")
+
+    def dot_product(self, other):
+        if not isinstance(other, Derek):
+            raise TypeError("Operand must be Derek")
+        return sum(self[k] * other[k] for k in self.data if k in other.data)
+
+    # noinspection PyUnreachableCode
+    def wedge_product(self, other):
+        """
+        Calculate the wedge product of two NDimensionalCoordinates objects.
+        Only supports 3D vectors.
+
+        Parameters:
+            other (NDimensionalCoordinates): The other vector for the wedge product operation.
+
+        Returns:
+            NDimensionalCoordinates: The result of the wedge product operation.
+        """
         # Find the intersection of keys between self.data and other.data dictionaries
         self_keys = set(self.data.keys())
         other_keys = set(other.data.keys())
         common_keys = self_keys.intersection(other_keys)
 
-        # Check if all keys from self.data are present in other.data
-        if common_keys:
-            # If common keys exist, proceed with the wedge product operation using the intersection of keys
-            keys = list(common_keys)
-            if len(keys) == len(self.data) == len(other.data) == 3:
-                # If the number of common keys is 3 and each object has exactly 3 dimensions, perform the wedge product operation for 3D vectors
-                u = [self[k] for k in keys]
-                v = [other[k] for k in keys]
-                wedge_product = np.cross(u, v)
-                wedge_product = NDimensionalCoordinates(dict(zip(keys, wedge_product)))
-            else:
-                # If the number of common keys is not 3 or the dimensions don't match, handle the operation accordingly
-                wedge_product = NDimensionalCoordinates()  # Return empty if not 3D
-        else:
-            # If there are no common keys between self.data and other.data, skip the wedge product operation
-            wedge_product = NDimensionalCoordinates()
+        # Ensure both vectors are 3D
+        if len(common_keys) % 3 != 0:
+            raise ValueError("Both operands must have dimensions divisible by 3")
 
-        # Instead of returning a new NDimensionalCoordinates, return a tuple of the three results
-        return (dot_product, wedge_product, canonical_product)
-    else:
-        raise TypeError(f"Unsupported operand type for *: 'NDimensionalCoordinates' and '{type(other).__name__}'")
+        # Extract components of both vectors
+        u = np.array([self[k] for k in common_keys])
+        v = np.array([other[k] for k in common_keys])
 
-    def __repr__(self):
-        return str(self.data)
+        # Calculate the cross product
+        wedge_product = np.cross(u, v)
 
-    def dot_product(self, other):
-        if not isinstance(other, NDimensionalCoordinates):
-            raise TypeError("Operand must be NDimensionalCoordinates")
-        return sum(self[k] * other[k] for k in self.data if k in other.data)
+        # Create an NDimensionalCoordinates object from the result
+        result = NDimensionalCoordinates.from_numpy(wedge_product, dimension_names=list(common_keys))
 
-    def wedge_product(self, other):
-        # Calculating for 3D vectors only
-        keys = ['x', 'y', 'z']
-        if all(k in self.data and k in other.data for k in keys):
-            a = np.array([self[k] for k in keys])
-            b = np.array([other[k] for k in keys])
-            result = np.cross(a, b)
-            return NDimensionalCoordinates(dict(zip(keys, result)))
-        else:
-            raise ValueError("Both operands must have 'x', 'y', and 'z' coordinates")
+        return result
 
     def canonical_product(self, other):
-        if not isinstance(other, NDimensionalCoordinates):
-            raise TypeError("Operand must be NDimensionalCoordinates")
-        return NDimensionalCoordinates({k: self[k] * other[k] for k in self.data if k in other.data})
+        if not isinstance(other, Derek):
+            raise TypeError("Operand must be Derek")
+        return Derek({k: self[k] * other[k] for k in self.data if k in other.data})
 
     def __truediv__(self, other):
         if isinstance(other, (int, float)):  # Scalar division
-            return NDimensionalCoordinates({k: v / other for k, v in self.data.items()})
-        elif isinstance(other, NDimensionalCoordinates):  # Canonical division
-            return NDimensionalCoordinates({k: self.data.get(k, 0) / other.data.get(k, 1) for k in self.data})
+            return Derek({k: v / other for k, v in self.data.items()})
+        elif isinstance(other, Derek):  # Canonical division
+            return Derek({k: self.data.get(k, 0) / other.data.get(k, 1) for k in self.data})
         else:
-            raise TypeError(f"Unsupported operand type for /: 'NDimensionalCoordinates' and '{type(other).__name__}'")
+            raise TypeError(f"Unsupported operand type for /: 'Derek' and '{type(other).__name__}'")
