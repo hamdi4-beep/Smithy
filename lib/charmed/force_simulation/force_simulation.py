@@ -35,8 +35,8 @@ class ForceSimulation(Simulation):
         # Update velocities and positions based on forces
         for i in range(n):
             acceleration = total_forces[i] / self.bodies[i]['mass']
-            self.bodies[i]['velocity'] += acceleration  # Update velocity
-            self.bodies[i]['position'] += self.bodies[i]['velocity']  # Update position
+            self.bodies[i].velocity += acceleration  # Update velocity
+            self.bodies[i].position += self.bodies[i].velocity  # Update position
 
     def step(self):
         img_copy = self.manager.img.copy()

@@ -57,4 +57,4 @@ class DampingForce(Force):
 
     def calculate(self, body):
         # Damping force is proportional to velocity and opposes the direction of motion
-        return -self.c * body['velocity']
+        return body['velocity'] * -self.c

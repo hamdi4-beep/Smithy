@@ -151,6 +151,11 @@ class Derek:
                 result.data[d] = sumval
 
             return result
+        elif isinstance(other, np.ndarray):
+            dimension_names = list(self.data.keys())
+            dimension_values = self.to_numpy() + other
+            result = Derek.from_numpy(dimension_values, dimension_names)
+            return result
         else:
             raise TypeError(f"Unsupported operand type for +: 'Derek' and '{type(other).__name__}'")
 
@@ -166,6 +171,11 @@ class Derek:
                 diffval = self.data.get(d, 0) - other.data.get(d, 0)  # Subtract values from both dictionaries
                 result.data[d] = diffval
 
+            return result
+        elif isinstance(other, np.ndarray):
+            dimension_names = list(self.data.keys())
+            dimension_values = self.to_numpy() - other
+            result = Derek.from_numpy(dimension_values, dimension_names)
             return result
         else:
             raise TypeError(f"Unsupported operand type for -: 'Derek' and '{type(other).__name__}'")

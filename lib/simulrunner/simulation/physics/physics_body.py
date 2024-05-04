@@ -18,12 +18,21 @@ class PhysicsBody:
         """
         if key in self.__dict__:
             return getattr(self, key)
+        elif hasattr(self.__class__, key):
+            return getattr(self, key)
         else:
             raise KeyError(f"{key} is not a valid attribute of PhysicsBody.")
 
     @property
     def velocity(self):
         return self.momentum.velocity
+
+    @velocity.setter
+    def velocity(self, new_velocity):
+        """
+        Setter for the velocity property.
+        """
+        self.momentum.velocity = new_velocity
 
     def update_position(self, dt):
         # Update position based on current velocity
