@@ -9,19 +9,31 @@ from lib.tools.uncategorized import letter_generator
 
 class NDimensionalCoordinates:
     def __init__(self, *args, **kwargs):
-        if args:
-            try:
-                # Check if args[0] is iterable
-                iter(args[0])
-                if isinstance(args[0], dict):
-                    kwargs.update(args[0])
-                elif iter(args[0]):
-                    # dprint('Assuming first dimension is x_coordinate')
-                    args = args[0]
-            except TypeError:
-            # Not sure what to do here
+        self.data = {}
+
+        # Process the first positional argument if it's the only one and specially formatted
+        if len(args) == 1:
+            if isinstance(args[0], dict):
+                self.data.update(args[0])  # Assume it's a dictionary with named dimensions
             else:
-                dprint(f"Args {args} are ambiguous, appending to the end of the dimension space")
+                try:
+                    # Try to iterate over the first argument assumed to be an iterable (like a list or tuple)
+                    iterable = iter(args[0])
+                    for i, value in enumerate(iterable):
+                        # Convert integer to corresponding character starting from 'x' for dimension names
+                        # chr(ord('x') + i) translates index 0,1,2,... to 'x','y','z',...
+                        self.data[chr(ord('x') + i)] = value
+                except TypeError:
+                    # If it's not iterable, handle the argument according to your logic
+                    dprint(f"Argument {args[0]} is not iterable. Handling it according to custom logic.")
+        elif args:
+            # Handle multiple arguments by treating them as values for sequential dimensions
+            # Assign each value to a sequentially named dimension using chr(ord('x') + i)
+            for i, value in enumerate(args):
+                self.data[chr(ord('x') + i)] = value
+
+        # Update with keyword arguments if any
+        self.data.update(kwargs)
 
         self.alphabet = string.ascii_lowercase
         self.data = kwargs
