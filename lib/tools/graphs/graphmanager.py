@@ -1,9 +1,14 @@
+"""
+NOTE: This file doesn't work
+Remove this note when fixed, or this file
+when no longer needed
+"""
 import random
 
 import networkx as nx
 
-from lib.charmed.graph_simulation.forces import AttractiveForce, RepulsiveForce
-from lib.fractalizer.simulation.space import NDimensionalCoordinates
+from lib.simulrunner.simulation import NDimensionalCoordinates
+from lib.simulrunner.simulation.physics.forces import AttractiveForce, RepulsiveForce
 
 
 class GraphManager:

@@ -1,6 +1,6 @@
 from lib.fractalizer.drawing.image_manager import ImageManager
-from lib.fractalizer.simulation.space import NDimensionalCoordinates
 from lib.kaizen.decorators.kaizenify import kaizenify
+from lib.simulrunner.simulation.physics.position import NDimensionalCoordinates
 
 
 class Actor:

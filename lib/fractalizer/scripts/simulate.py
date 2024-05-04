@@ -1,6 +1,6 @@
 import random
 
-from lib.fractalizer.simulation.actor import Actor
+from lib.simulrunner.simulation import Actor
 
 if __name__ == "__main__":
     # Create an ImageManager2 instance

@@ -1,4 +1,4 @@
-from lib.fractalizer.simulation.actor import Actor
+from lib.simulrunner.simulation.actor import Actor
 
 
 class Game:

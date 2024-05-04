@@ -7,7 +7,7 @@ due to a circular dependency between them.
 This circular dependency is intentional, as it allows them
 to be added and subtracted from each other.
 """
-from lib.fractalizer.simulation.space import NDimensionalCoordinates
+from lib.simulrunner.simulation import NDimensionalCoordinates
 
 
 class PositionComputer:
