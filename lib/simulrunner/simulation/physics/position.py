@@ -146,27 +146,45 @@ class NDimensionalCoordinates:
         else:
             raise TypeError(f"Unsupported operand type for -: 'NDimensionalCoordinates' and '{type(other).__name__}'")
 
-    def __mul__(self, other):
-        if not isinstance(other, NDimensionalCoordinates):
-            raise TypeError(f"Unsupported operand type for *: 'NDimensionalCoordinates' and '{type(other).__name__}'")
 
+def __mul__(self, other):
+    if isinstance(other, (int, float)):  # Handle scalar multiplication
+        # Return a new instance where each dimension is scaled by the scalar value
+        return NDimensionalCoordinates({k: v * other for k, v in self.data.items()})
+    elif isinstance(other, NDimensionalCoordinates):  # Handle vector operations
         # Dot product
         dot_product = sum(self[k] * other[k] for k in self.data if k in other.data)
 
         # Canonical product
         canonical_product = NDimensionalCoordinates({k: self[k] * other[k] for k in self.data if k in other.data})
 
-        # Wedge product (assuming 3D for simplicity, generalize as needed)
-        keys = ['x', 'y', 'z']
-        if all(k in self.data and k in other.data for k in keys):
-            u = [self[k] for k in keys]
-            v = [other[k] for k in keys]
-            wedge_product = np.cross(u, v)
-            wedge_product = NDimensionalCoordinates(dict(zip(keys, wedge_product)))
-        else:
-            wedge_product = NDimensionalCoordinates()  # Return empty if not 3D
+        # Wedge product
+        # Find the intersection of keys between self.data and other.data dictionaries
+        self_keys = set(self.data.keys())
+        other_keys = set(other.data.keys())
+        common_keys = self_keys.intersection(other_keys)
 
-        return NDimensionalCoordinates(dot_product, wedge_product, canonical_product)
+        # Check if all keys from self.data are present in other.data
+        if common_keys:
+            # If common keys exist, proceed with the wedge product operation using the intersection of keys
+            keys = list(common_keys)
+            if len(keys) == len(self.data) == len(other.data) == 3:
+                # If the number of common keys is 3 and each object has exactly 3 dimensions, perform the wedge product operation for 3D vectors
+                u = [self[k] for k in keys]
+                v = [other[k] for k in keys]
+                wedge_product = np.cross(u, v)
+                wedge_product = NDimensionalCoordinates(dict(zip(keys, wedge_product)))
+            else:
+                # If the number of common keys is not 3 or the dimensions don't match, handle the operation accordingly
+                wedge_product = NDimensionalCoordinates()  # Return empty if not 3D
+        else:
+            # If there are no common keys between self.data and other.data, skip the wedge product operation
+            wedge_product = NDimensionalCoordinates()
+
+        # Instead of returning a new NDimensionalCoordinates, return a tuple of the three results
+        return (dot_product, wedge_product, canonical_product)
+    else:
+        raise TypeError(f"Unsupported operand type for *: 'NDimensionalCoordinates' and '{type(other).__name__}'")
 
     def __repr__(self):
         return str(self.data)
