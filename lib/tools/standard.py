@@ -2,7 +2,6 @@
 Creates an extended default namespace, so we don't always have to be importing our
 utility functions
 """
-
 try:
     import dill
     import seaborn
@@ -11,11 +10,11 @@ try:
     from lib.aery.brainiac.vendor import BrainVendor
     from lib.kaizen.decorators.kaizenify import kaizenify
     from lib.tools.cli import dprint
-    from lib.tools.files import (change_to_project_root,
-                                 quickwrite, find_project_root,
-                                 make_path_exist, dump_json,
-                                 relative_project_temp_path,
-                                 relative_project_env_path)
+    from lib.tools.file_tools.files import (change_to_project_root,
+                                            quickwrite, find_project_root,
+                                            make_path_exist, dump_json,
+                                            relative_project_temp_path,
+                                            relative_project_env_path)
     from collections import defaultdict, namedtuple, OrderedDict, Counter
     import os
     import functools

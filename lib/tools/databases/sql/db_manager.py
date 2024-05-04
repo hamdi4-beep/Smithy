@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, MetaData
+from sqlalchemy import create_engine, MetaData, Table
 from sqlalchemy.orm import sessionmaker
 
 
@@ -12,6 +12,9 @@ class DBManager:
         self.metadata.bind = self.engine
         session = sessionmaker(bind=self.engine)
         self.session = session()
+
+    def get_table(self, table_name):
+        return Table(table_name, self.metadata)
 
     def insert_data(self, table, data):
         query = table.insert().values(data)

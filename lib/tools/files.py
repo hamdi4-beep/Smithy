@@ -61,23 +61,3 @@ def find_large_files(path='.', num_megabytes=1):
             if file_size > size_threshold:
                 large_files.append(file_path)
     return large_files
-
-
-def make_path_exist(*path_parts):
-    filename = None
-    # If the last part of path contains a '.', it might be a file
-    path = os.path.join(*path_parts)
-    path_parts = os.path.split(path)
-    if '.' in path_parts[-1]:
-        # This might be a file
-        path_parts = path_parts[:-1]
-    upsert_path(os.path.join(*path_parts))
-    return path
-
-
-def relative_project_temp_path():
-    return make_path_exist(find_project_root(absolute=False), 'tmp')
-
-
-def relative_project_env_path():
-    return make_path_exist(find_project_root(absolute=False), 'env')

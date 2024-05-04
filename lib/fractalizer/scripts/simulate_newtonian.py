@@ -3,7 +3,7 @@ import os
 from tqdm import tqdm
 
 # Our imports
-import lib.tools.files as file_tools
+import lib.tools.file_tools.files as file_tools
 from lib.fractalizer.drawing.image_manager import ImageManager2
 
 

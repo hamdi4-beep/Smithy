@@ -1,6 +1,6 @@
 import os
 
-import lib.tools.files as file_tools
+import lib.tools.file_tools.files as file_tools
 # Our imports
 from lib.tools.zots.dna import DNA
 from lib.tools.zots.template_renderer import TemplateRenderer

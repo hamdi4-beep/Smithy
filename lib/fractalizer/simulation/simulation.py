@@ -10,12 +10,10 @@ import lib.tools.exceptions as local_exceptions
 """
 import os  # Primarily for interacting with the filesystem
 
-from PIL import ImageDraw
 from tqdm import tqdm  # For progress bars
 
 # Our Imports
-import lib.tools.files as file_tools
-from lib.fractalizer.drawing.diagrams import ChaosScope
+import lib.tools.file_tools.files as file_tools
 from lib.fractalizer.drawing.image_manager import ImageManager
 
 

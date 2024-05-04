@@ -39,9 +39,11 @@ class WaveFunction:
             raise ValueError('No wave_functions specified')
 
     def func1(self, x):
+        x = np.array([int(x) for x in x])
         return self.A * self.wave_function(self.k * x + self.phi)
 
     def func2(self, x):
+        x = np.array([int(x) for x in x])
         return self.A * self.wave_function(self.w * x)
 
     def airy(self, x, L=1.0):

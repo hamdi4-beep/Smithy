@@ -8,7 +8,7 @@ import numpy as np
 import spacy
 
 from lib.aery.wave_functions.utils import combine_wave_functions
-from lib.tools.files import find_project_root
+from lib.tools.file_tools.files import find_project_root
 
 
 class Brain:
@@ -63,10 +63,18 @@ class Brain:
         return np.random.choice(np.linspace(0, 1, len(self.psi_banana)), p=self.psi_banana)
 
     def choice(self, choices: List[Any]) -> Any:
-        index = int(np.floor(len(choices) * self.so_random())) - 1
+        if not choices:
+            # Example: An empty list
+            return None
+        chaotic = self.so_random()
+        product_of_len_of_choices_and_chaotic = len(choices) * chaotic
+        floored = np.floor(product_of_len_of_choices_and_chaotic)
+        index = int(floored) - 1
         return choices[index]
 
     def randint(self, start: int, end: int) -> int:
+        if start == end:
+            return 0
         return self.choice(list(range(start, end)))
 
     def slice(self, iterable: Iterable, start: Optional[int] = None, size: Optional[int] = None) -> Iterator[Any]:

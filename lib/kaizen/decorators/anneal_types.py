@@ -8,7 +8,7 @@ from functools import wraps
 from lib.kaizen.tools.uncategorized import get_docstring_parameter_types, check_annotation, cast_argument
 from lib.tools.cli import dprint
 from lib.tools.exceptions import CastErrorReport, ParameterValidationError
-from lib.tools.files import quickwrite
+from lib.tools.file_tools.files import quickwrite
 from lib.tools.uncategorized import dictionary_in_list_matching_value
 
 

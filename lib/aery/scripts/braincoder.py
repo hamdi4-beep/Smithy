@@ -1,6 +1,6 @@
 from tqdm import tqdm
 
-from lib.tools.files import make_path_exist, relative_project_temp_path, quickwrite
+from lib.tools.file_tools.files import make_path_exist, relative_project_temp_path, quickwrite
 
 try:
     from lib.tools.standard import chaos_helper

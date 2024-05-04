@@ -15,7 +15,7 @@ if __name__ == '__main__':
 
     conversation = ChatGPTConversation()
     conversation.system_prompt = f"""What follows is a large block of text,it is your task to \
-                                    improve its readability by making compliant with a consitent
+                                    improve its readability by making compliant with a consistent
                                     standard. You will be given a few lines at a time. Do not
                                     attempt to respond to all of it at once
                                     
