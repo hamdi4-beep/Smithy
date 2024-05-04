@@ -227,7 +227,7 @@ class Derek:
         wedge_product = np.cross(u, v)
 
         # Create an NDimensionalCoordinates object from the result
-        result = NDimensionalCoordinates.from_numpy(wedge_product, dimension_names=list(common_keys))
+        result = Derek.from_numpy(wedge_product, dimension_names=list(common_keys))
 
         return result
 

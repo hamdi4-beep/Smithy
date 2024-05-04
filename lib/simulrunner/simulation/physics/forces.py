@@ -29,7 +29,8 @@ class ElectromagneticForce(Force):
     k = 8.9875517873681764e9  # Coulomb's constant in N·m²/C²
 
     def calculate(self, body1, body2):
-        distance = np.linalg.norm(body2['position'] - body1['position'])
+        body_position_diference = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(body_position_diference.to_numpy())
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero to prevent infinite forces
         force_magnitude = self.k * body1['charge'] * body2['charge'] / distance ** 2
@@ -43,11 +44,11 @@ class SpringForce(Force):
         self.L = rest_length  # Rest length of the spring
 
     def calculate(self, body1, body2):
-        displacement = body2['position'] - body1['position']
-        distance = np.linalg.norm(displacement)
+        body_position_diference = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(body_position_diference.to_numpy())
         force_magnitude = -self.k * (distance - self.L)  # Hooke's Law: F = -k(x - L)
-        force_direction = displacement / distance if distance != 0 else np.zeros(3)
-        return force_magnitude * force_direction
+        force_direction = body_position_diference / distance if distance != 0 else np.zeros(3)
+        return force_direction * force_magnitude
 
 
 class DampingForce(Force):

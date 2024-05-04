@@ -21,16 +21,16 @@ class ForceSimulation(Simulation):
             for j in range(i + 1, n):
                 for force in self.forces:
                     if isinstance(force, (GravitationalForce, ElectromagneticForce, SpringForce)):
-                        f = force.calculate(self.bodies[i], self.bodies[j])
-                        total_forces[i] += f
-                        total_forces[j] -= f  # Newton's third law
+                        calculated_force = force.calculate(self.bodies[i], self.bodies[j])
+                        total_forces[i] += calculated_force.to_numpy()
+                        total_forces[j] -= calculated_force.to_numpy()  # Newton's third law
 
         # Apply single-body forces like damping
         for i in range(n):
             for force in self.forces:
                 if isinstance(force, DampingForce):
-                    f = force.calculate(self.bodies[i])
-                    total_forces[i] += f
+                    calculated_force = force.calculate(self.bodies[i])
+                    total_forces[i] += calculated_force.to_numpy()
 
         # Update velocities and positions based on forces
         for i in range(n):
