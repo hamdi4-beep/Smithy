@@ -67,39 +67,13 @@ class NDimensionalCoordinates:
             raise TypeError("Index must be a slice or string representing a dimension.")
 
     def __add__(self, other):
-        if isinstance(other, self.__class__):
-            # create a new empty NDimensionalCoordinates for storing result
-            result = NDimensionalCoordinates()
-
-            # Use set union to get all dimension letters
-            all_dimensions = set(self.data.keys()).union(set(other.data.keys()))
-
-            for d in all_dimensions:
-                sumval = self.data.get(d, 0) + other.data.get(d, 0)  # Adds values from both dictionaries
-                result.data[d] = sumval
-
-            return result
-        else:
-            raise TypeError(f"Unsupported operand type for +: 'NDimensionalCoordinates' and '{type(other).__name__}'")
+        return NDimensionalCoordinates(*[a + b for a, b in zip(self.data, other.data)])
 
     def __sub__(self, other):
-        if isinstance(other, self.__class__):
-            # create a new empty NDimensionalCoordinates for storing result
-            result = NDimensionalCoordinates()
+        return NDimensionalCoordinates(*[a - b for a, b in zip(self.data, other.data)])
 
-            # Use set union to get all dimension letters
-            all_dimensions = set(self.data.keys()).union(set(other.data.keys()))
+    def __mul__(self, scalar):
+        return NDimensionalCoordinates(*[a * scalar for a in self.data])
 
-            for d in all_dimensions:
-                diffval = self.data.get(d, 0) - other.data.get(d, 0)  # Subtract values from both dictionaries
-                result.data[d] = diffval
-
-            return result
-        else:
-            raise TypeError(f"Unsupported operand type for -: 'NDimensionalCoordinates' and '{type(other).__name__}'")
-
-    def __mul__(self, other):
-        raise NotImplementedError('Multiplication will be supported later')
-
-    def __truediv__(self, other):
-        raise NotImplementedError('Division will be supported later')
+    def __repr__(self):
+        return f"NDimensionalCoordinates({', '.join(map(str, self.data))})"

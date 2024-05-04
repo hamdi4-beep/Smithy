@@ -2,6 +2,7 @@ import os
 from collections import defaultdict
 
 import networkx as nx
+import numpy as np
 from matplotlib import pyplot as plt, colors
 
 from lib.fractalizer.drawing.image_manager import ImageManager
@@ -24,25 +25,16 @@ class NetworkSimulation(Simulation):
         plt.figure()
         all_nodes = self.Graph.nodes(data=True)
 
-        # Step 1: Compute full positions and store them in ndimensionals
-        ndimensionals = {node: self.GraphManager.compute_position(data['position_computer'])
-                         for node, data in all_nodes if 'position_computer' in data}
+        # Compute positions based on the current state
+        ndimensionals = {node: self.GraphManager.positions[node] for node, data in all_nodes}
+        positions = {node: [nd.data[:2]] for node, nd in ndimensionals.items()}  # Simplified to directly use data
 
-        # Step 2: Create positions by slicing each NDimensionalCoordinates object
-        positions = {node: [x * 10 for x in nd[:2]] for node, nd in ndimensionals.items()}  # Adjust slice as needed
+        # Extract colors assuming RGB values are part of positions and slice directly applies here
+        selected_colors = [nd.data[2:5] for node, nd in
+                           ndimensionals.items()]  # Assume RGB values are in dimensions 2-4
+        color_normed = colors.Normalize()(np.array(selected_colors).flatten())
 
-        # Step 3: Assuming .rgb is a property that gets RGB values from the sliced positions
-        selected_colors = [ndimensionals[node].rgb for node in positions if hasattr(ndimensionals[node], 'rgb')]
-        color_normed = colors.Normalize()(selected_colors)
-        # First, ensure that color_normed is a numpy array
-        color_normed = np.array(color_normed)  # Ensure it's an array if it isn't already
-
-        # Now, handle the flattening conditionally
-        if color_normed.size > 0 and isinstance(color_normed[0], tuple):
-            flat_colors = color_normed.flatten()
-        else:
-            flat_colors = color_normed
-        nx.draw(self.Graph, pos=positions, node_color=flat_colors, with_labels=True)
+        nx.draw(self.Graph, pos=positions, node_color=color_normed, with_labels=True)
         plt.title('Network Simulation')
         filepath = os.path.join(self.output_path, f"{str(self.i).zfill(3)}.png")
         print(f'Saving {filepath}')
@@ -51,23 +43,22 @@ class NetworkSimulation(Simulation):
 
     def step(self):
         selected_nodes = self.GraphManager.select_nodes()
-        selected_edges = defaultdict(list)
         if not selected_nodes:
             print("There are no nodes selected")
             return
+
+        selected_edges = defaultdict(list)
         for node in selected_nodes:
-            selected_edges[node] += self.GraphManager.select_edges(node)
+            selected_edges[node].extend(self.GraphManager.select_edges(node))
 
         # Apply effects to the nodes
         for node, edges in selected_edges.items():
             for edge in edges:
                 node1, node2 = edge
-                edge_dict = self.Graph[node1][node2]
-                if 'effect' not in edge_dict:
-                    raise ValueError(f"No 'effect' attribute found for edge {edge}!")
-                effect_func = edge_dict['effect'](weight=chaos_helper.so_random())
-                self.GraphManager.positions = effect_func(node1, node2, self.GraphManager.positions)
-        # table = PositionsTable(positions)
+                edge_data = self.Graph.get_edge_data(node1, node2)
+                if 'effect' in edge_data:
+                    effect_func = edge_data['effect']
+                    effect_func(node1, node2, self.GraphManager.positions)
 
         super().step()
         self.i += 1
