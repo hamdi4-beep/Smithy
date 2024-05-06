@@ -1,6 +1,6 @@
 from lib.fractalizer.drawing.image_manager import ImageManager
-from lib.fractalizer.simulation.space import NDimensionalCoordinates
 from lib.kaizen.decorators.kaizenify import kaizenify
+from lib.simulrunner.simulation.physics.position import Derek
 
 
 class Actor:
@@ -9,7 +9,7 @@ class Actor:
     """
 
     @kaizenify
-    def __init__(self, coordinates: NDimensionalCoordinates, delta: NDimensionalCoordinates,
+    def __init__(self, coordinates: Derek, delta: Derek,
                  image_manager: ImageManager):
         """
         Initializes the actor with given position and motion parameters.

@@ -16,7 +16,7 @@ class WaveFunctionFactory:
     """
 
     @kaizenify
-    def __init__(self, number=100, personality="random", **kwargs):
+    def __init__(self, number=100, max_complexity=10, **kwargs):
         self.number = number
         self.brain = Brain(WaveFunction(airy))
         self.operator = kwargs.get('operator')
@@ -34,7 +34,7 @@ class WaveFunctionFactory:
         return new_wave_function
 
     def get_wave_functions(self):
-        number_of_functions = self.brain.choice(list(range(2, 5)))
+        number_of_functions = self.brain.choice(list(range(2, 10)))
         functions = [np.sin, np.cos]  # , np.tan, np.sinh, np.cosh, np.tanh]
         chosen_functions = []
         for i in range(number_of_functions):

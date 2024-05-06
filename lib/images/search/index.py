@@ -1,14 +1,16 @@
 import json
 import os
-from tqdm import tqdm
+
 from lib.constants import output_images_folder
+from tqdm import tqdm
+
 from lib.images.search.util import (extract_invoke_data,
                                     get_invoke_metadata,
                                     clean_delimited_list,
                                     get_shortcut_target)
 
 
-class ImageIndex:
+class InvokeAIImageIndex:
     def __init__(self, directory=output_images_folder, var_location='var'):
         """
         Initialize the ImageIndexer.
@@ -109,5 +111,5 @@ class ImageIndex:
 
 if __name__ == "__main__":
     var_location = '../../../var'
-    indexer = ImageIndex(output_images_folder, var_location)
+    indexer = InvokeAIImageIndex(output_images_folder, var_location)
     indexer.index_images(restart=True, command_line=True)

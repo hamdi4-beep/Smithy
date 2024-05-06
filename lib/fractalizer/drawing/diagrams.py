@@ -9,7 +9,7 @@ from lib.fractalizer.drawing.panes.base import Pane
 from lib.fractalizer.drawing.panes.centered_square import CenteredSquarePane
 from lib.fractalizer.drawing.panes.square_grid import SquareGridPane
 from lib.kaizen.decorators.kaizenify import kaizenify
-from lib.tools.files import change_to_project_root
+from lib.tools.file_tools.files import change_to_project_root
 
 
 class Diagram:

@@ -8,23 +8,21 @@ Unused Imports: (Storing these here because we will likely need them later
 
 import lib.tools.exceptions as local_exceptions
 """
-import os  # Primarily for interacting with the filesystem
 
-from PIL import ImageDraw
-from tqdm import tqdm  # For progress bars
-
-# Our Imports
-import lib.tools.files as file_tools
-from lib.fractalizer.drawing.diagrams import ChaosScope
 from lib.fractalizer.drawing.image_manager import ImageManager
+# Our Imports
+from lib.tools.standard import *
 
 
 class Simulation:
-    def __init__(self, image_manager: ImageManager, output_path="tmp"):
+    def __init__(self, image_manager: ImageManager, output_path="now"):
         self.manager = image_manager
         self.i = 0
+        if output_path == "now":
+            output_path = datetime.datetime.now().strftime(not_isoformat)
         self.output_path = output_path
-        file_tools.upsert_path(self.output_path)
+
+        make_path_exist(relative_project_temp_path(), 'simulation', self.output_path)
 
     def step(self):
         img_copy = self.manager.img.copy()

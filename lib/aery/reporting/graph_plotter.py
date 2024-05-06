@@ -1,0 +1,3 @@
+class GraphPlotter:
+    ...
+    # create a class for graph plotting, add the plot_graph method from the original file as a class method here.

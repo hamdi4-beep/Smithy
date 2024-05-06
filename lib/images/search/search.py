@@ -3,22 +3,18 @@ import os
 
 from tqdm import tqdm
 
-from lib.images.search.index import ImageIndex
+from lib.images.search.index import InvokeAIImageIndex
 from lib.images.search.util import create_shortcut, clean_delimited_list
 
 output_images_folder = 'C:/Users/total/invokeai/outputs/images'
 
 
-
-
-
-
-
 class SearchEngine:
     def __init__(self, var_location='var'):
-        self.image_index = ImageIndex(var_location=var_location)
+        self.image_index = InvokeAIImageIndex(var_location=var_location)
         self.positive_index = self.image_index.positive_index
         self.meta_index = self.image_index.meta_index
+
     async def search(self, search_string):
         keywords = clean_delimited_list(search_string)
         found = set()
@@ -43,6 +39,7 @@ class SearchEngine:
             else:
                 print(f'Keyword:{keyword} not in index, skipping')
         return results
+
     def manage_shortcut_folder(self, keywords, found):
         new_folder_name = ' '.join(keywords).title()
         new_folder_path = os.path.join(output_images_folder, 'Shortcut Library', new_folder_name)

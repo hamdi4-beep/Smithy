@@ -5,7 +5,7 @@ from functools import wraps
 
 from lib.kaizen.tables.io_types import IOTypesTable
 from lib.tools.databases.sql.db_manager import DBManager
-from lib.tools.files import find_project_root
+from lib.tools.file_tools.files import find_project_root
 
 
 class IOTableManager:

@@ -1,13 +1,13 @@
 import os
 
-import lib.tools.files as file_tools
+import lib.tools.file_tools.files as file_tools
 # Our imports
 from lib.tools.zots.dna import DNA
 from lib.tools.zots.template_renderer import TemplateRenderer
 
 
 class Zot:
-    def __init__(self, template_renderer, dna, output_file):
+    def __init__(self, template_renderer, dna, output_file=None):
         self.template_renderer = template_renderer
         self.dna = dna
         self.output_file = output_file
@@ -20,6 +20,8 @@ class Zot:
         return rendered_template
 
     def save(self):
+        if self.output_file is None:
+            self.output_file = input("Please enter filename to save to.")
         with open(self.output_file, 'w') as file:
             file.write(self.render())
 

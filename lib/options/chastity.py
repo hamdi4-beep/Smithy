@@ -1,5 +1,6 @@
-from lib.options.color import color
 from lib.prompt import OptionsList
+
+from lib.options.color import color
 
 chastity_options = OptionsList(f'{color} chastity cage',
                                'chastity cage',
