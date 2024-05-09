@@ -1,6 +1,8 @@
+from lib.tools.standard import *
 from itertools import permutations
 import networkx as nx
-
+from matplotlib import pyplot as plt
+import seaborn as sns
 from lib.aery.brainiac.factory import BrainFactory
 from lib.aery.brainiac.friendster_factory import FriendsterFactory
 
@@ -15,10 +17,18 @@ def create_network(friendsters):
         if answer == 'Y':
             G.add_edge(person1.name, person2.name, weight=confidence)
     return G
+def visualize_network(G):
+    plt.figure(figsize=(12, 12))
+    pos = nx.spring_layout(G, seed=42)  # For consistent layout
+    nx.draw(G, pos, with_labels=True, font_weight='bold', node_color='skyblue', node_size=500, font_size=9)
+    plt.title("Friendster Network Visualization")
+    plt.show()
 
 if __name__ == "__main__":
-    directory = "path_to_your_vault_directory"
+    change_to_project_root()
+    directory = "../../Obsidian"
+    print(os.listdir(directory))
     brain_factory = BrainFactory(number_of_brains=50_000)
     friendster_factory = FriendsterFactory(directory, brain_factory)
     network = create_network(friendster_factory)
-    # Now `network` is ready to be used for further analysis or visualization.
+    visualize_network(network)  # Visualize the network using the defined function
