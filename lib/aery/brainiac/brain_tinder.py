@@ -28,7 +28,7 @@ if __name__ == "__main__":
     change_to_project_root()
     directory = "../../Obsidian"
     print(os.listdir(directory))
-    brain_factory = BrainFactory(number_of_brains=50_000)
+    brain_factory = BrainFactory(number_of_brains=500_000)
     friendster_factory = FriendsterFactory(directory, brain_factory)
     network = create_network(friendster_factory)
     visualize_network(network)  # Visualize the network using the defined function

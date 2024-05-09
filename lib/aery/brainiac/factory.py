@@ -12,7 +12,7 @@ class BrainFactory:
     def __init__(self, number_of_brains=10, wave_function_factory=None, sizes=None):
         self.number_of_brains = number_of_brains
         self.sizes = sizes if sizes and len(sizes) == number_of_brains else [300] * number_of_brains
-        self.wave_function_factory = wave_function_factory if wave_function_factory else WaveFunctionFactory()
+        self.wave_function_factory = wave_function_factory if wave_function_factory else WaveFunctionFactory(number=number_of_brains)
         self.brains = self._create_brains()
 
     def _create_brains(self):
