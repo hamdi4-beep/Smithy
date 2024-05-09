@@ -116,5 +116,5 @@ class Brain:
         rankings = self.ranked_choice(choices)  # Use ranked_choice to rank each choice
         # Select the choice with the highest ranking
         selected_choice = max(rankings, key=rankings.get)  # Get the choice with the highest rank
-        return selected_choice
+        return selected_choice, rankings[selected_choice]
 
