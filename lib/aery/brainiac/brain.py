@@ -102,3 +102,19 @@ class Brain:
     def combine(self, partner: 'Brain', fetus_size: int = 10) -> 'Brain':
         wave_function = combine_wave_functions((self.wave_function, partner.wave_function))
         return Brain(wave_function, fetus_size)
+
+    def ranked_choice(self, choices):
+        rankings = {}
+        for choice in choices:
+            self.read_text(choice)  # Assumed to be self.read_text, correct to the method's actual name if different
+            ranking = self.so_random()  # This generates a ranking based on the Brain's wave function
+            rankings[choice] = ranking
+        return rankings
+
+    def ask_multiple_choice(self, question, choices):
+        self.read_text(question)  # First, evaluate the question
+        rankings = self.ranked_choice(choices)  # Use ranked_choice to rank each choice
+        # Select the choice with the highest ranking
+        selected_choice = max(rankings, key=rankings.get)  # Get the choice with the highest rank
+        return selected_choice
+

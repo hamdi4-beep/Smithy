@@ -37,6 +37,46 @@ class ElectromagneticForce(Force):
         force_direction = (body2['position'] - body1['position']) / distance
         return force_direction * force_magnitude
 
+class StrongNuclearForce(Force):
+    """
+    Strong nuclear force which is extremely strong at short ranges but decreases rapidly beyond 1 femtometer.
+    """
+    def __init__(self, strength_constant):
+        self.s = strength_constant  # This is a constant to control the strength of the force
+
+    def calculate(self, body1, body2):
+        body_position_difference = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(body_position_difference.to_numpy())
+        if distance == 0:
+            return np.zeros(3)  # Avoid division by zero and infinite forces at zero distance
+        elif distance > 3e-15:
+            return np.zeros(3)  # No strong force influence beyond about 3 femtometers
+        force_magnitude = self.s * (1 / distance) * np.exp(-distance / 1e-15)  # Strong force equation: inversely proportional and exponentially decaying
+        force_direction = body_position_difference / distance
+        return force_direction * force_magnitude
+
+
+class HigherStrongerFasterForce(Force):
+    """
+    This force grows exponentially stronger with increasing distance, but falls off to zero
+    as the distance approaches zero, as mediated by a wave function `psi`.
+    """
+    def __init__(self, strength_constant, psi):
+        self.s = strength_constant  # Base strength of the force
+        self.psi = psi  # Wave function that defines the behavior of the force near zero distance
+
+    def calculate(self, body1, body2):
+        body_position_difference = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(body_position_difference.to_numpy())
+        if distance == 0:
+            return np.zeros(3)  # Avoid division by zero and infinite forces at zero distance
+
+        # Force calculation: exponentially increases with distance, mediated by psi at small distances
+        force_magnitude = self.s * np.exp(distance) * self.psi(distance)
+        force_direction = body_position_difference / distance
+
+        return force_direction * force_magnitude
+
 
 class SpringForce(Force):
     def __init__(self, spring_constant: float = None, rest_length: float = None):
