@@ -32,12 +32,12 @@ class Derek:
     them easy.
     """
 
-    def __init__(self, *args, axis_boundary=None, **kwargs):
+    def __init__(self, *args, global_axis_boundary=None, **kwargs):
         self.data = {}
-        if axis_boundary is None:
-            self.axis_boundary = 10 ** 12
+        if global_axis_boundary is None:
+            self.global_axis_boundary = 2048
         else:
-            self.axis_boundary = axis_boundary
+            self.global_axis_boundary = global_axis_boundary
         # Process the first positional argument if it's the only one and specially formatted
         if len(args) == 1:
             if isinstance(args[0], dict):
@@ -49,7 +49,7 @@ class Derek:
                     for i, value in enumerate(iterable):
                         # Convert integer to corresponding character starting from 'x' for dimension names
                         # chr(ord('x') + i) translates index 0,1,2,... to 'x','y','z',...
-                        self.data[chr(ord('x') + i)] = value % self.axis_boundary
+                        self.data[chr(ord('x') + i)] = value % self.global_axis_boundary
                 except TypeError as e:
                     raise e
                     # If it's not iterable, handle the argument according to your logic
@@ -58,7 +58,7 @@ class Derek:
             # Handle multiple arguments by treating them as values for sequential dimensions
             # Assign each value to a sequentially named dimension using chr(ord('x') + i)
             for i, value in enumerate(args):
-                self.data[chr(ord('x') + i)] = value % axis_boundary
+                self.data[chr(ord('x') + i)] = value % global_axis_boundary
 
         # Update with keyword arguments if any
         self.data.update(kwargs)
@@ -70,7 +70,7 @@ class Derek:
         """
         # Extract the values ordered by dimension keys sorted alphabetically
         ordered_keys = sorted(self.data.keys())
-        values = [np.int64(self.data[key] % self.axis_boundary) for key in ordered_keys]
+        values = [np.int64(self.data[key] % self.global_axis_boundary) for key in ordered_keys]
         return np.array(values)
 
     @classmethod

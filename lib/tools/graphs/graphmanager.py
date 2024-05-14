@@ -7,8 +7,8 @@ import random
 
 import networkx as nx
 
+from lib.physics import AttractiveForce, RepulsiveForce
 from lib.simulrunner.simulation import NDimensionalCoordinates
-from lib.simulrunner.simulation.physics.forces import AttractiveForce, RepulsiveForce
 
 
 class GraphManager:

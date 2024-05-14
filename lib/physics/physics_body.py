@@ -1,14 +1,14 @@
 from typing import Tuple
 
-from lib.simulrunner.simulation.physics.momentum import Momentum
-from lib.simulrunner.simulation.physics.position import Derek
+from lib.physics.momentum import Momentum
+from lib.physics.position import Derek
 from lib.tools.standard import *
 
 
 class Particle:
     def __init__(self, mass, position, velocity, charge=0, axis_boundary=None):
         self.mass = mass
-        self.position = Derek(position, axis_boundary=axis_boundary)
+        self.position = Derek(position, global_axis_boundary=axis_boundary)
         self.radius = abs(self.position[2])  # Radius can't be negative, simulate 3d motion with increasing size
         self.momentum = Momentum(mass, velocity)
         self.charge = charge
@@ -41,6 +41,7 @@ class Particle:
     def update_position(self, dt):
         # Update position based on current velocity
         self.position += self.velocity * dt
+        # print(self) # For debugging value overflows
 
 
 

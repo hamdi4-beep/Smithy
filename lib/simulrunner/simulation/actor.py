@@ -1,6 +1,6 @@
 from lib.fractalizer.drawing.image_manager import ImageManager
 from lib.kaizen.decorators.kaizenify import kaizenify
-from lib.simulrunner.simulation.physics.position import Derek
+from lib.physics import Derek
 
 
 class Actor:

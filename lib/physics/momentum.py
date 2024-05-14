@@ -1,6 +1,6 @@
 import numpy as np
 
-from lib.simulrunner.simulation.physics.position import Derek
+from lib.physics.position import Derek
 
 
 class Momentum:

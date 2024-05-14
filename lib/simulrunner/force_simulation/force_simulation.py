@@ -1,8 +1,8 @@
 from lib.fractalizer.drawing.image_manager import ImageManager
-from lib.simulrunner.simulation.physics.forces import GravitationalForce, ElectromagneticForce, SpringForce, \
+from lib.physics import Derek
+from lib.physics import GravitationalForce, ElectromagneticForce, SpringForce, \
     DampingForce
-from lib.simulrunner.simulation.physics.physics_body import PhysicsBodyFactory
-from lib.simulrunner.simulation.physics.position import Derek
+from lib.physics import PhysicsBodyFactory
 from lib.simulrunner.simulation.simulation import Simulation
 from lib.tools.standard import *
 
