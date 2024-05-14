@@ -1,6 +1,6 @@
-from lib.tools.standard import *
-import os
-from lib.aery.brainiac.factory import BrainFactory
+import colorsys
+
+from lib.tools.file_tools.files import make_path_exist, relative_project_temp_path, quickwrite
 
 
 class Friendster:
@@ -29,12 +29,20 @@ class Friendster:
         "ll", "mm", "nn", "pp", "qq", "rr", "ss", "tt", "vv", "ww",
         "xx", "bc", "bd", "bf", "bg", "bh", "bj", "bk", "bl", "bm"
     ]
-    def __init__(self, brain):
+
+    def __init__(self, brain, extroversion):
         self.name = brain.name
         self.brain = brain
+        self.extroversion = extroversion
+        self.color = self.calculate_color()
 
     def __repr__(self):
         return f"Friendster(name={self.name}, brain={self.brain})"
+
+    def calculate_color(self):
+        # Normalize extroversion from -1 to 1 to a hue value from 0 (red) to 0.83 (purple)
+        hue = (self.extroversion + 1) / 2 * 0.83  # Scale and offset to map -1 to 1 into 0 to 0.83
+        return colorsys.hsv_to_rgb(hue, 1, 1)  # Full saturation and brightness for vivid colors
 
     def talk(self, max_chars=100):
         result = []
@@ -56,34 +64,9 @@ class Friendster:
                 break
         return ''.join(result)
 
-class FriendsterFactory:
-    def __init__(self, directory, brain_factory:BrainFactory):
-        self.directory = directory
-        self.brain_factory = brain_factory
+    def listen(self, message):
+        self.brain.read_text(message)
 
-    def __iter__(self):
-        return self._generate_friendsters()
-
-    def _generate_friendsters(self):
-        for root, dirs, files in os.walk(self.directory):
-            for index, file in enumerate(files):
-                if file.endswith(".md"):
-                    path = os.path.join(root, file)
-                    with open(path, 'r', encoding='utf-8') as f:
-                        text = f.read()
-                    if index >= self.brain_factory.number_of_brains:
-                        print(f"Out of brains. Stopping on {file}")
-                        break
-                    brain = self.brain_factory[index]
-                    brain.read_text(text)
-                    yield Friendster(brain=brain)
-
-if __name__ == "__main__":
-    change_to_project_root()
-    directory = "../../Obsidian"
-    print(os.listdir(directory))
-    brain_factory = BrainFactory(number_of_brains=5000)
-    friendster_factory = FriendsterFactory(directory, brain_factory)
-
-    for friendster in friendster_factory:
-        print(friendster)
+    def save(self):
+        directory_path = make_path_exist(relative_project_temp_path(), 'brains')
+        quickwrite(self.brain, f'{self.name}.pkl', directory_path=directory_path)

@@ -62,6 +62,19 @@ class Brain:
     def so_random(self) -> float:
         return np.random.choice(np.linspace(0, 1, len(self.psi_banana)), p=self.psi_banana)
 
+    def uniform(self, start: float, end: float) -> float:
+        if start == end:
+            return start
+        if start > end:
+            new_start = end
+            new_end = start
+        else:
+            new_start = start
+            new_end = end
+        whole_number_part = self.randint(int(new_start), int(new_end))
+        decimal_part = self.so_random()
+        return whole_number_part + decimal_part
+
     def choice(self, choices: List[Any]) -> Any:
         if not choices:
             # Example: An empty list

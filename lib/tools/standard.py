@@ -11,7 +11,7 @@ try:
     from lib.kaizen.decorators.kaizenify import kaizenify
     from lib.tools.cli import dprint
     from lib.tools.file_tools.files import (change_to_project_root,
-                                            quickwrite, find_project_root,
+                                            quickwrite, quickload, find_project_root,
                                             make_path_exist, dump_json,
                                             relative_project_temp_path,
                                             relative_project_env_path)

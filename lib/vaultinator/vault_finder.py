@@ -7,7 +7,7 @@ class VaultFinder:
     @kaizenify
     def __init__(self, root_dir: str, minimum_md_files=5, ignore_hidden=True, ignored_directories=[]):
         """
-        Find all vaults that are children of a root directory
+        Find all vaults that are children of a root image_directory
         :param root_dir:
         :param minimum_md_files:
         """

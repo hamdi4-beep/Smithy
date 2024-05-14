@@ -7,17 +7,17 @@ from lib.tools.cli import dump_json, dprint
 
 
 def find_project_root(absolute=False):
-    current_dir = os.getcwd()  # Get the current working directory
+    current_dir = os.getcwd()  # Get the current working image_directory
     start_dir = current_dir
     while current_dir != os.path.dirname(current_dir):  # Check if we are at the root
-        if ".git" in os.listdir(current_dir):  # Check if .git directory is in the current directory
+        if ".git" in os.listdir(current_dir):  # Check if .git image_directory is in the current image_directory
             # dprint(f"Project root found: {current_dir}")
             if not absolute:
                 return os.path.relpath(current_dir, start_dir)
             else:
                 return current_dir
-        current_dir = os.path.dirname(current_dir)  # Move up to the parent directory
-    dprint("No .git directory found in any parent directories.")
+        current_dir = os.path.dirname(current_dir)  # Move up to the parent image_directory
+    dprint("No .git image_directory found in any parent directories.")
     return None
 
 
@@ -27,7 +27,7 @@ def change_to_project_root():
 
 def upsert_path(directory_path):
     if os.path.isfile(directory_path):
-        raise ValueError(f"file {directory_path} exists and is not a directory")
+        raise ValueError(f"file {directory_path} exists and is not a image_directory")
     elif not os.path.isdir(directory_path):
         os.makedirs(directory_path)
     return directory_path

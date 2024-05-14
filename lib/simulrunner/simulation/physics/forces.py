@@ -16,8 +16,8 @@ class GravitationalForce(Force):
     G = 6.67430e-11  # Gravitational constant
 
     def calculate(self, body1, body2):
-        body_position_diference = (body2['position'] - body1['position'])
-        distance = np.linalg.norm(body_position_diference.to_numpy())
+        displacement = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(displacement.to_numpy())
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero
         force_magnitude = self.G * body1['mass'] * body2['mass'] / distance ** 2
@@ -29,30 +29,51 @@ class ElectromagneticForce(Force):
     k = 8.9875517873681764e9  # Coulomb's constant in N·m²/C²
 
     def calculate(self, body1, body2):
-        body_position_diference = (body2['position'] - body1['position'])
-        distance = np.linalg.norm(body_position_diference.to_numpy())
+        displ = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(displ.to_numpy())
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero to prevent infinite forces
         force_magnitude = self.k * body1['charge'] * body2['charge'] / distance ** 2
         force_direction = (body2['position'] - body1['position']) / distance
         return force_direction * force_magnitude
 
+
+class BoundaryElectromagneticForce(Force):
+    """
+    Create a force at the boundary to bounce particles towards the center
+    """
+
+    def calculate(self, body):
+        # Implement logic for boundary interactions
+        boundary_charge = 100  # Example strong charge at boundary
+        forces = []
+        for dim in range(3):  # Assuming 3D space
+            if body['position'][dim] < 1 or body['position'][dim] > 99:  # Assuming boundary at 1 and 99 units
+                direction = np.zeros(3)
+                direction[dim] = -np.sign(body['position'][dim] - 50)  # Push back towards center
+                force_magnitude = self.k * body['charge'] * boundary_charge / (1 ** 2)  # Simplified calculation
+                forces.append(direction * force_magnitude)
+        return sum(forces)
+
+
 class StrongNuclearForce(Force):
     """
     Strong nuclear force which is extremely strong at short ranges but decreases rapidly beyond 1 femtometer.
     """
+
     def __init__(self, strength_constant):
         self.s = strength_constant  # This is a constant to control the strength of the force
 
     def calculate(self, body1, body2):
-        body_position_difference = (body2['position'] - body1['position'])
-        distance = np.linalg.norm(body_position_difference.to_numpy())
+        displacement = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(displacement.to_numpy())
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero and infinite forces at zero distance
         elif distance > 3e-15:
             return np.zeros(3)  # No strong force influence beyond about 3 femtometers
-        force_magnitude = self.s * (1 / distance) * np.exp(-distance / 1e-15)  # Strong force equation: inversely proportional and exponentially decaying
-        force_direction = body_position_difference / distance
+        force_magnitude = self.s * (1 / distance) * np.exp(
+            -distance / 1e-15)  # Strong force equation: inversely proportional and exponentially decaying
+        force_direction = displacement / distance
         return force_direction * force_magnitude
 
 
@@ -61,19 +82,20 @@ class HigherStrongerFasterForce(Force):
     This force grows exponentially stronger with increasing distance, but falls off to zero
     as the distance approaches zero, as mediated by a wave function `psi`.
     """
+
     def __init__(self, strength_constant, psi):
         self.s = strength_constant  # Base strength of the force
         self.psi = psi  # Wave function that defines the behavior of the force near zero distance
 
     def calculate(self, body1, body2):
-        body_position_difference = (body2['position'] - body1['position'])
-        distance = np.linalg.norm(body_position_difference.to_numpy())
+        displacement = (body2['position'] - body1['position'])
+        distance = np.linalg.norm(displacement.to_numpy())
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero and infinite forces at zero distance
 
         # Force calculation: exponentially increases with distance, mediated by psi at small distances
         force_magnitude = self.s * np.exp(distance) * self.psi(distance)
-        force_direction = body_position_difference / distance
+        force_direction = displacement / distance
 
         return force_direction * force_magnitude
 

@@ -112,15 +112,6 @@ class LeadershipRoleStrategy(RoleStrategy):
         else:
             print(f"{sim.name} is not in a leadership position, performing regular duties.")
 
-class WorkFromHomeRoleStrategy(RoleStrategy):
-    def decide_role(self, sim):
-        # Choose a role that can be performed remotely, especially under current global conditions
-        remote_roles = [role for role in sim.roles if role.remote]
-        if remote_roles:
-            sim.active_role = random.choice(remote_roles)
-            print(f"{sim.name} is working from home in the role: {sim.active_role.title}")
-        else:
-            print(f"{sim.name} has no remote roles available and must work onsite.")
 
 class ExpertiseLevelRoleStrategy(RoleStrategy):
     def decide_role(self, sim):
@@ -139,7 +130,8 @@ class ProjectBasedRoleStrategy(RoleStrategy):
         else:
             print(f"{sim.name} has no current projects and is performing routine tasks.")
 
-class AdaptiveRoleStrategy(RoleStrategy):
+
+class AdaptiveRoleStrategy(DisabledRoleStrategy):
     def decide_role(self, sim):
         # Adapt role selection based on current environmental and personal stressors
         if 'high stress' in sim.environment.context:
@@ -153,7 +145,8 @@ class AdaptiveRoleStrategy(RoleStrategy):
             sim.active_role = sim.roles[0] if sim.roles else None
             print(f"{sim.name} is performing a regular role under normal conditions.")
 
-class WeekendRoleStrategy(RoleStrategy):
+
+class WeekendRoleStrategy(DisabledRoleStrategy):
     def decide_role(self, sim):
         # Assign roles that are typically weekend-based
         if sim.environment.day_of_week in ['Saturday', 'Sunday']:
@@ -166,7 +159,8 @@ class WeekendRoleStrategy(RoleStrategy):
         else:
             print(f"{sim.name} is performing weekday roles.")
 
-class VolunteerRoleStrategy(RoleStrategy):
+
+class VolunteerRoleStrategy(DisabledRoleStrategy):
     def decide_role(self, sim):
         # Select volunteer roles based on community needs or events
         volunteer_roles = [role for role in sim.roles if role.is_volunteer]
@@ -186,7 +180,8 @@ class InternshipRoleStrategy(RoleStrategy):
         else:
             print(f"{sim.name} has no internships available and continues with regular duties.")
 
-class SeasonalDemandRoleStrategy(RoleStrategy):
+
+class SeasonalDemandRoleStrategy(DisabledRoleStrategy):
     def decide_role(self, sim):
         # Assign roles based on seasonal demand fluctuations
         if sim.environment.season in ['Winter', 'Summer']:
@@ -207,7 +202,8 @@ class SeniorityRoleStrategy(RoleStrategy):
         else:
             print(f"{sim.name} performs less senior roles due to lack of seniority.")
 
-class ContractBasedRoleStrategy(RoleStrategy):
+
+class ContractBasedRoleStrategy(DisabledRoleStrategy):
     def decide_role(self, sim):
         # Choose roles that are currently under contract
         contract_roles = [role for role in sim.roles if role.is_under_contract]

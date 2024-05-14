@@ -32,9 +32,12 @@ class Derek:
     them easy.
     """
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, axis_boundary=None, **kwargs):
         self.data = {}
-
+        if axis_boundary is None:
+            self.axis_boundary = 10 ** 12
+        else:
+            self.axis_boundary = axis_boundary
         # Process the first positional argument if it's the only one and specially formatted
         if len(args) == 1:
             if isinstance(args[0], dict):
@@ -46,15 +49,16 @@ class Derek:
                     for i, value in enumerate(iterable):
                         # Convert integer to corresponding character starting from 'x' for dimension names
                         # chr(ord('x') + i) translates index 0,1,2,... to 'x','y','z',...
-                        self.data[chr(ord('x') + i)] = value
-                except TypeError:
+                        self.data[chr(ord('x') + i)] = value % self.axis_boundary
+                except TypeError as e:
+                    raise e
                     # If it's not iterable, handle the argument according to your logic
                     dprint(f"Argument {args[0]} is not iterable. Handling it according to custom logic.")
         elif args:
             # Handle multiple arguments by treating them as values for sequential dimensions
             # Assign each value to a sequentially named dimension using chr(ord('x') + i)
             for i, value in enumerate(args):
-                self.data[chr(ord('x') + i)] = value
+                self.data[chr(ord('x') + i)] = value % axis_boundary
 
         # Update with keyword arguments if any
         self.data.update(kwargs)
@@ -66,7 +70,7 @@ class Derek:
         """
         # Extract the values ordered by dimension keys sorted alphabetically
         ordered_keys = sorted(self.data.keys())
-        values = [self.data[key] for key in ordered_keys]
+        values = [np.int64(self.data[key] % self.axis_boundary) for key in ordered_keys]
         return np.array(values)
 
     @classmethod
@@ -111,7 +115,41 @@ class Derek:
 
     @property
     def rgb(self):
-        return self[-3:]
+        # Calculate the absolute values of each component of the position
+        abs_x = abs(self[-3])
+        abs_y = abs(self[-2])
+        abs_z = abs(self[-1])
+
+        # Use modulo to ensure each value is between 0 and 255
+        r = int(abs_x) % 256
+        g = int(abs_y) % 256
+        b = int(abs_z) % 256
+
+        return r, g, b
+
+    @rgb.setter
+    def rgb(self, new_rgb):
+        """
+        Setter for the rgb property.
+        """
+        if len(new_rgb) != 3:
+            raise ValueError("RGB value must be a tuple of length 3")
+
+        # Get the three highest letters alphabetically
+        sorted_keys = sorted(self.data.keys())
+        rgb_keys = sorted_keys[-3:]
+
+        # Update RGB values in the self.data dictionary
+        for key, value in zip(rgb_keys, new_rgb):
+            self.data[key] = value
+
+    def accelerate_rgb(self, acceleration):
+        """
+        Update the RGB values based on acceleration.
+        """
+        current_rgb = self.rgb
+        new_rgb = tuple(int(current_rgb[i] + acceleration[i]) for i in range(3))
+        self.rgb = new_rgb
 
     def __getitem__(self, key):
         if isinstance(key, slice):
@@ -134,7 +172,10 @@ class Derek:
 
         elif isinstance(key, str):
             return self.data.get(key, 0)
-
+        elif isinstance(key, int):
+            ordered_keys = sorted(self.data.keys())
+            data_key = ordered_keys[key]
+            return self.data[data_key]
         else:
             raise TypeError("Index must be a slice or string representing a dimension.")
 
@@ -181,7 +222,7 @@ class Derek:
             raise TypeError(f"Unsupported operand type for -: 'Derek' and '{type(other).__name__}'")
 
     def __mul__(self, other):
-        print(self, other)
+        # print('Derek:',self, 'Other:',other)
         if isinstance(other, (int, float)):  # Handle scalar multiplication
             # Return a new instance where each dimension is scaled by the scalar value
             return Derek({k: v * other for k, v in self.data.items()})

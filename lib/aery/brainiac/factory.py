@@ -29,6 +29,9 @@ class BrainFactory:
     def __getitem__(self, index):
         return self.get_brain(index)
 
+    def __len__(self):
+        return self.number_of_brains
+
 
 if __name__ == "__main__":
     brain_factory = BrainFactory(number_of_brains=5)

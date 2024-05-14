@@ -1,6 +1,5 @@
-import os
 import re
-from collections import Counter
+
 from lib.tools.standard import *
 
 # This regex pattern will match an entire import path
@@ -9,7 +8,7 @@ pattern = re.compile(r'(?:from\s+([\w\.]+)(?:\s+import\s+\w+)?|import\s+([\w\.]+
 
 def find_python_files(directory):
     """
-    This function will find all Python files in a given directory and return a list of their paths.
+    This function will find all Python files in a given image_directory and return a list of their paths.
     """
     python_files = []
     for dirpath, _, files in os.walk(directory):
@@ -44,10 +43,10 @@ def count_imports(imports):
 
 if __name__ == "__main__":
     change_to_project_root()
-    # The directory to search in
+    # The image_directory to search in
     directory = 'lib'
 
-    # Find Python files in the directory and its subdirectories
+    # Find Python files in the image_directory and its subdirectories
     python_files = find_python_files(directory)
 
     # Extract imports from the Python files

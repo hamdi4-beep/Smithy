@@ -1,7 +1,7 @@
 import random
 
-from lib.charmed.fractal_simulation.sims.other import Need, Want, Goal, Role
-from lib.charmed.fractal_simulation.sims.sim import Sim
+from lib.simulrunner.fractal_simulation.sims.other import Need, Want, Goal, Role
+from lib.simulrunner.fractal_simulation.sims.sim import Sim
 
 
 class SimFactory:

@@ -1,6 +1,5 @@
 import subprocess
 
-from lib.kaizen.decorators.kaizenify import kaizenify
 from lib.tools.standard import *
 
 
@@ -26,7 +25,8 @@ class AnimationWriter:
         command = [
             'ffmpeg',
             '-framerate', str(self.input_framerate),  # Frame rate
-            '-i', os.path.join(self.input_folder, 'image%04d.png'),  # Input path pattern, expects 3-digit numbers
+            '-i', os.path.join(self.input_folder, 'network_poster_%4d.png'),
+            # Input path pattern, expects 3-digit numbers
             '-c:v', 'libx264',  # Video codec
             '-r', str(self.output_framerate),  # Output frame rate
             '-pix_fmt', 'yuv420p',  # Pixel format
@@ -57,15 +57,11 @@ class AnimationWriter:
 if __name__ == '__main__':
     DEBUG = True
     # File Operations
-    simulation_image_folder = os.path.join(relative_project_temp_path(), 'simulation', 'waveforms',
-                                           str(chaos_helper.randint(0, 10)))
-    while not os.path.isdir(simulation_image_folder):
-        simulation_image_folder = os.path.join(relative_project_temp_path(), 'simulation', 'waveforms',
-                                               str(chaos_helper.randint(0, 10)))
+    simulation_image_folder = os.path.join(relative_project_temp_path(), 'posters', 'social_network6')
     output_folder = make_path_exist(relative_project_temp_path(), 'animations')
 
     # Object Setup
-    converter = AnimationWriter(simulation_image_folder, output_framerate=chaos_helper.randint(3, 24))
+    converter = AnimationWriter(simulation_image_folder, output_framerate=4)
 
     # Debugging
     # cli_tools.dprint(os.getenv('PATH',).split(';'),  is_json=True)

@@ -27,6 +27,7 @@ class Goal:
     def __init__(self, objective, priority):
         self.objective = objective
         self.priority = priority
+        self.progress = 0
 
     def work_towards(self):
         # Example implementation of progressing towards a goal
@@ -38,6 +39,5 @@ class Role:
         self.title = title
         self.priority = priority
 
-    def perform_task(self):
+    def perform(self):
         print(f"Performing the role of {self.title}")
-        self.daily_task()

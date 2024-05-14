@@ -1,10 +1,20 @@
-from abc import ABC, abstractmethod
 import random
+from abc import ABC, abstractmethod
+
+from lib.simulrunner.fractal_simulation.sims.other import Need, Want
+
 
 class DecisionStrategy(ABC):
     @abstractmethod
     def decide(self, sim):
         pass
+
+
+class DisabledDecisionStrategy:
+    """
+    These are not subclasses of DecisionStrategy.
+    so they won't be picked up by the plugin finder
+    """
 
 class BasicNeedsStrategy(DecisionStrategy):
     def decide(self, sim):
@@ -142,7 +152,7 @@ class FocusBasedStrategy(DecisionStrategy):
 
         if focus_level > 7 and most_urgent_need.level < 90:
             print(f"{sim.name} is highly focused and ignoring their needs")
-            sim.perform_role()  # Assumes the Sim class has a perform_role method that activates the current role
+            sim.perform()  # Assumes the Sim class has a perform method that activates the current role
         else:
             urgent_needs = sorted(sim.needs, key=lambda x: x.level, reverse=True)
             if urgent_needs[0].level > 80:
@@ -164,7 +174,7 @@ class OverwhelmStrategy(DecisionStrategy):
                 urgent_needs[0].level -= 20
 
 
-class PrioritizationShiftStrategy(DecisionStrategy):
+class PrioritizationShiftStrategy(DisabledDecisionStrategy):
     def decide(self, sim):
         if sim.environment.weather == "Stormy":
             print(f"{sim.name} shifts focus to comfort due to stormy weather")
@@ -301,7 +311,8 @@ class SocialButterflyStrategy(DecisionStrategy):
         else:
             print(f"{sim.name} has no social events today and feels isolated.")
 
-class TaskCompletionStrategy(DecisionStrategy):
+
+class TaskCompletionStrategy(DisabledDecisionStrategy):
     def decide(self, sim):
         # Focus on completing tasks irrespective of need levels
         if sim.tasks:

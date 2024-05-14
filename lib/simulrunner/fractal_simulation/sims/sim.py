@@ -1,5 +1,5 @@
-from lib.charmed.fractal_simulation.sims.planner import Planner
-from lib.charmed.fractal_simulation.sims.other import Want, Need, Goal
+from lib.simulrunner.fractal_simulation.sims.other import Want, Need, Goal
+from lib.simulrunner.fractal_simulation.sims.planner import Planner
 
 
 class Sim:

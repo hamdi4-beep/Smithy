@@ -8,6 +8,7 @@ Unused Imports: (Storing these here because we will likely need them later
 
 import lib.tools.exceptions as local_exceptions
 """
+from PIL import ImageDraw
 
 from lib.fractalizer.drawing.image_manager import ImageManager
 # Our Imports
@@ -20,9 +21,8 @@ class Simulation:
         self.i = 0
         if output_path == "now":
             output_path = datetime.datetime.now().strftime(not_isoformat)
-        self.output_path = output_path
-
-        make_path_exist(relative_project_temp_path(), 'simulation', self.output_path)
+        self.draw = None
+        self.output_path = make_path_exist(relative_project_temp_path(), 'simulation', output_path)
 
     def step(self):
         img_copy = self.manager.img.copy()
@@ -37,9 +37,20 @@ class Simulation:
         filepath = os.path.join(self.output_path, f'{file_number}.png')
         img_copy.save(filepath)
 
+    def draw_frame(self):
+        """
+        This function does not need to be implemented
+        :return:
+        """
+        pass
+
     def run(self, steps=1000, save=False):
+        img_copy = self.manager.img.copy()
+        self.draw = ImageDraw.Draw(img_copy)
         for step in tqdm(range(steps)):
             img_copy = self.step()
+            self.draw = ImageDraw.Draw(img_copy)
+            self.step()
             if save:
                 self.write(img_copy)
 

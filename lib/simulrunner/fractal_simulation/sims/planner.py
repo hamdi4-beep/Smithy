@@ -1,5 +1,5 @@
-from lib.charmed.fractal_simulation.sims.action_decider import ActionDecider
-from lib.charmed.fractal_simulation.sims.role_decider import RoleDecider
+from lib.simulrunner.fractal_simulation.sims.action_decider import ActionDecider
+from lib.simulrunner.fractal_simulation.sims.role_decider import RoleDecider
 
 
 class Planner:

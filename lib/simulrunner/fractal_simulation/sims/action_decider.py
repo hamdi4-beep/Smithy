@@ -1,21 +1,23 @@
-import random
 import inspect
-from lib.charmed.fractal_simulation.sims import role_decision_strategies as decisions
+import random
 
-class RoleDecider:
+import lib.simulrunner.fractal_simulation.sims.action_decision_strategies as decisions
+
+
+class ActionDecider:
     def __init__(self, sim, strategy=None):
         self.sim = sim
-        # Load all strategies that are subclasses of RoleStrategy
+        # Load all strategies that are subclasses of DecisionStrategy
         self.available_strategies = [
             cls for name, cls in inspect.getmembers(decisions, inspect.isclass)
-            if issubclass(cls, decisions.RoleStrategy) and cls is not decisions.RoleStrategy
+            if issubclass(cls, decisions.DecisionStrategy) and cls is not decisions.DecisionStrategy
         ]
 
         # Set a random strategy if none is provided
         self.strategy = strategy or random.choice(self.available_strategies)()
 
-    def decide_role(self):
-        self.strategy.decide_role(self.sim)
+    def decide_actions(self):
+        self.strategy.decide(self.sim)
 
     def set_strategy(self, strategy):
         self.strategy = strategy
