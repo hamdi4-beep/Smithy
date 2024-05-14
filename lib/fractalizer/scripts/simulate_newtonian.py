@@ -36,5 +36,5 @@ class Simulation:
 if __name__ == "__main__":
     file_tools.change_to_project_root()
     manager = ImageManager2()
-    simulation = Simulation(manager, output_path="tmp/simulation")
+    simulation = Simulation(manager, output_path="tmp/kankei_force_simulation")
     simulation.run(save=True)

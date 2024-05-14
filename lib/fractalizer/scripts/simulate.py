@@ -6,7 +6,7 @@ if __name__ == "__main__":
     # Create an ImageManager2 instance
     image_manager = ImageManager()
 
-    # Define simulation parameters
+    # Define kankei_force_simulation parameters
     width = 800  # replace with actual value
     height = 600  # replace with actual value
     dx = 10  # displacement in x_coordinate-axis

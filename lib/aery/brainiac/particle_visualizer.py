@@ -1,5 +1,3 @@
-import os
-
 from PIL import Image, ImageDraw
 
 from lib.tools.standard import *
@@ -26,7 +24,7 @@ class WaveSimulator:
         self.center_x, self.center_y = None, None
         self.image = None
         self.draw = None
-        self.fig_directory = make_path_exist(relative_project_temp_path(), 'simulation', f'waveforms',
+        self.fig_directory = make_path_exist(relative_project_temp_path(), 'kankei_force_simulation', f'waveforms',
                                              chaos_helper.name)
 
     def generate_wave(self):

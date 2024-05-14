@@ -34,7 +34,7 @@ class GraphManager:
             self.Graph.add_node(i, position_computer=initial_position)
 
     def select_nodes(self):
-        # Select a random subset of nodes; adjust the logic as needed for your simulation
+        # Select a random subset of nodes; adjust the logic as needed for your kankei_force_simulation
         if not self.nodes:
             return []
         num_selected = random.randint(1, len(self.nodes))  # Random number of nodes to select

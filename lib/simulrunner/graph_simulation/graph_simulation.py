@@ -11,7 +11,7 @@ from lib.tools.standard import *
 class NetworkSimulation(Simulation):
     def __init__(self, image_manager, db_manager: DBManager, output_path=None):
         if output_path is None:
-            output_path = make_path_exist(relative_project_temp_path(), 'simulation', 'network')
+            output_path = make_path_exist(relative_project_temp_path(), 'kankei_force_simulation', 'network')
         super().__init__(image_manager, output_path)
         self.db_manager = db_manager
         self.GraphManager = GraphManager()  # Create a GraphManager instance with proper initialization

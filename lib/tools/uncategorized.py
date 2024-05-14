@@ -32,3 +32,11 @@ def letter_generator(letter: str, exclusion_list: str = None):
             if alphabet[i] not in exclusion_list:
                 yield alphabet[i]
         start_index = 0  # Restart from the beginning of the alphabet
+
+
+def is_iterable(an_object):
+    try:
+        iter(an_object)
+        return True
+    except TypeError as te:
+        return False

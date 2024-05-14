@@ -1,5 +1,5 @@
 """
-A script for running a physics simulation
+A script for running a physics kankei_force_simulation
 
 Unused Imports: (Storing these here because we will likely need them later
 # import time # Primarily for time.sleep
@@ -22,7 +22,7 @@ class Simulation:
         if output_path == "now":
             output_path = datetime.datetime.now().strftime(not_isoformat)
         self.draw = None
-        self.output_path = make_path_exist(relative_project_temp_path(), 'simulation', output_path)
+        self.output_path = make_path_exist(relative_project_temp_path(), 'kankei_force_simulation', output_path)
 
     def step(self):
         img_copy = self.manager.img.copy()
@@ -62,5 +62,5 @@ if __name__ == "__main__":
     # Create a Simulation instance
     simulation = Simulation(image_manager=image_manager)
 
-    # Run the simulation
+    # Run the kankei_force_simulation
     simulation.run(steps=1000, save=True)

@@ -17,7 +17,7 @@ def simulate_conversations(G, number_of_cycles_to_simulate=100, reevaluate_every
         if i % reevaluate_every_n_cycles == 0 and i != 0:
             reevaluate_connections(G)
 
-        # Regular conversation simulation
+        # Regular conversation kankei_force_simulation
         for conversation_number in range(number_of_conversations_per_cycle):
             # Select a random edge from the graph for the conversation
             person1, person2 = random.choice(edge_list)

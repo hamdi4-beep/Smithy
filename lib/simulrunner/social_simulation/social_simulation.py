@@ -9,7 +9,7 @@ class KankeiForceSimulation:
     def __init__(self, kankei_instance, output_path="now"):
         self.kankei = kankei_instance
         # Ensure the output path exists and is set up correctly.
-        self.output_path = make_path_exist(relative_project_temp_path(), 'simulation', output_path)
+        self.output_path = make_path_exist(relative_project_temp_path(), 'kankei_force_simulation', output_path)
         self.i = 0  # Frame counter
         # Initialize different forces
         self.forces = [
@@ -21,71 +21,94 @@ class KankeiForceSimulation:
             DampingForce(damping_coefficient=0.1)
         ]
 
-    def calculate_force(self, particle1, particle2):
-        displacement = particle2.position - particle1.position
-        distance = np.linalg.norm(displacement)
-        if distance == 0:
-            return np.zeros(3)
-        force_magnitude = -1 / distance ** 2  # Simplified inverse square law
-        force_direction = displacement / distance
-        return force_direction * force_magnitude
-
     def apply_forces(self):
         """
         Calculate and apply forces to each particle in the network using multiple force types.
+        This method now uses a structure that respects Newton's third law more directly
+        and manages single-body forces more efficiently.
         """
-        for node1, data1 in self.kankei.network.nodes(data=True):
-            for node2, data2 in self.kankei.network.nodes(data=True):
-                if node1 != node2:
-                    particle1 = data1['particle']
-                    particle2 = data2['particle']
-                    total_force = np.zeros(3)
-                    for force in self.forces:
-                        total_force += force.calculate(particle1, particle2)
-                    # Update velocity based on total force applied
-                    acceleration = total_force / particle1['mass']
-                    particle1['velocity'] += acceleration  # Assuming dt=1 for simplicity
+        nodes = list(self.kankei.network.nodes(data=True))
+        n = len(nodes)
+        total_forces = np.zeros((n, 3))  # Assume 3D forces
+
+        # Calculate pairwise forces
+        for i in range(n):
+            for j in range(i + 1, n):
+                particle1 = nodes[i][1]['particle']
+                particle2 = nodes[j][1]['particle']
+                for force in self.forces:
+                    if isinstance(force, (
+                            GravitationalForce, ElectromagneticForce, SpringForce, HigherStrongerFasterForce,
+                            StrongNuclearForce)):
+                        calculated_force = force.calculate(particle1, particle2)[
+                                           :3]  # This function returns a Derek, which has N dimensions, we only want the first 3
+                        total_forces[i] += calculated_force  # Apply force to particle i
+                        total_forces[j] -= calculated_force  # Apply opposite force to particle j
+
+        # Apply single-body forces like damping
+        for i in range(n):
+            particle = nodes[i][1]['particle']
+            for force in self.forces:
+                if isinstance(force, DampingForce):
+                    calculated_force = force.calculate(particle)[:3]
+                    total_forces[i] += calculated_force  # Apply damping force
+
+        # Update velocities based on total forces and mass
+        for i in range(n):
+            particle = nodes[i][1]['particle']
+            acceleration = total_forces[i] / particle['mass']
+            particle.velocity += acceleration  # Update velocity
+
 
     def step(self):
         self.apply_forces()
         for _, data in self.kankei.network.nodes(data=True):
             particle = data['particle']
             # Update position based on velocity
-            particle['position'] += particle['velocity']
-        self.kankei.visualizer.visualize_network(n=self.i)  # Visualize the updated network
+            particle.update_position(dt=1)
+        # self.kankei.visualizer.visualize_network(n=self.i)  # Visualize the updated network
         self.i += 1
 
     def run(self, steps=1000):
-        for _ in tqdm(range(steps)):
+        for _ in range(steps):
             self.step()
 
 
 if __name__ == "__main__":
-    change_to_project_root()
-    directory = "../../Obsidian"
+    change_to_project_root()  # Adjust to your project's directory structure needs
+    directory = "../../Obsidian"  # Example directory for friendster data
     print(os.listdir(directory))
-    brain_factory = BrainFactory(number_of_brains=24)  # Assuming a reduced number for testing
-    friendster_factory = FriendsterFactory(directory, brain_factory)
-    kankei = Kankei(image_directory='forced_social_network1')  # Initialize the Kankei class
-    friendsters = list(friendster_factory)  # Create a list of Friendsters from the factory
+
+    kankei = Kankei(image_directory='forced_social_network1')  # Initialize Kankei with a directory for visualization
+
+
     try:
-        kankei.load()
+        kankei.load()  # Attempt to load an existing network
+        friendsters = [data['friendster'] for node, data in kankei.network.nodes(data=True)]
         print(f'Loaded Kankei with {len(kankei.network.nodes())} nodes and {len(kankei.network.edges())} edges')
     except Exception as e:
-        kankei.create_network(friendsters)  # Create the network with the Friendsters
+        print(f"Error loading Kankei: {e}")
+        brain_factory = BrainFactory(number_of_brains=24)  # Reduced number for testing
+        friendster_factory = FriendsterFactory(directory, brain_factory)
+        kankei.create_network(friendsters)  # Create the network if not loadable
+        friendsters = list(friendster_factory)  # Generate friendsters
 
-    number_of_experiments = 10  # Assuming a reduced number for quicker demonstration
+    kankei_force_simulation = KankeiForceSimulation(
+        kankei)  # Initialize the kankei_force_simulation with the Kankei instance
+
+    number_of_experiments = 10  # Number of total kankei_force_simulation steps to run
     for experiment_number in tqdm(range(number_of_experiments), "Simulating conversations"):
-        kankei.save()
+        kankei.save()  # Save the current state of the network
         kankei.simulate_conversations(number_of_cycles_to_simulate=20, reevaluate_every_n_cycles=10,
                                       number_of_conversations_per_cycle=10)
-
-        # Sample and visualize a subgraph of 10 Friendsters, stable sampling
-        sample_size = min(10, len(kankei.network.nodes()))  # Ensure there are enough nodes
+        # Run the physical force kankei_force_simulation for a predefined number of steps
+        kankei_force_simulation.run(steps=24)
+        # Visualization and sampling after conversation kankei_force_simulation
+        sample_size = min(10, len(kankei.network.nodes()))  # Ensure there are enough nodes for sampling
         if sample_size > 0:
             kankei.visualizer.sample_and_visualize_subgraph(sample_size, experiment_number)
 
-        # Save the brains
+        # Optionally save individual friendster states
         for node in kankei.network.nodes():
             friendster = kankei.network.nodes[node]['friendster']
-            friendster.save()
+            friendster.save()  # Assuming Friendster class has a save method

@@ -108,5 +108,5 @@ if __name__ == "__main__":
         # Create a ColorfulForceSimulation instance
         simulation = ColorfulForceSimulation(image_manager=image_manager, bodies=bodies, forces=forces)
 
-        # Run the simulation
+        # Run the kankei_force_simulation
         simulation.run(steps=1000, save=True)
