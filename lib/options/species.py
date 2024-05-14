@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 species_non_human = OptionsList(
     "Elf",

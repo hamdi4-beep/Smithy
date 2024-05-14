@@ -1,5 +1,3 @@
-import os
-
 from lib.tools.standard import *
 
 
@@ -10,6 +8,7 @@ class BrainVendor:
 
     def __len__(self):
         return len(self.brains)
+
     def _load_brains(self):
         brains = []
         if not os.path.exists(self.brains_dir):
@@ -19,7 +18,10 @@ class BrainVendor:
             if os.path.isdir(filepath):
                 continue
             with open(filepath, 'rb') as f:
-                brains.append(dill.load(f))
+                try:
+                    brains.append(dill.load(f))
+                except Exception as e:
+                    RuntimeWarning(f"Couldn't load dill file: {filepath}")
         return brains
 
     def get_brain(self, index):

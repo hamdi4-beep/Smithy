@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 professor_activities = OptionsList(
     "correcting tests",

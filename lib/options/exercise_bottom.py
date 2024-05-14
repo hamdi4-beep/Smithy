@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 exercise_bottom = OptionsList(
     "mini_skirt",

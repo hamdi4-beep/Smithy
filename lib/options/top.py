@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 top_open = OptionsList('top open', 'shirt open')
 

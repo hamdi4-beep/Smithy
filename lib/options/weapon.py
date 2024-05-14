@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 weapon_similars = {
     "Sword": OptionsList("Cutlass", "Sabre", "Scimitar"),

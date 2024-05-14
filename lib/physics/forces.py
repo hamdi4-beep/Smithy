@@ -117,7 +117,7 @@ class SpringForce(Force):
     def calculate(self, body1, body2):
         body_position_diference = (body2['position'] - body1['position'])
         distance = np.linalg.norm(body_position_diference.to_numpy())
-        force_magnitude = -self.k * (distance - self.L)  # Hooke's Law: F = -k(x - L)
+        force_magnitude = -self.k * (distance - self.L)  # Hooke's Law: F = -growth_rate(x - curve_saturation_point)
         force_direction = body_position_diference / distance if distance != 0 else np.zeros(3)
         return force_direction * force_magnitude
 

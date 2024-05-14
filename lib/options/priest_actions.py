@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 priest_actions = OptionsList('giving a blessing',
                              'giving a sermon', 'praying',

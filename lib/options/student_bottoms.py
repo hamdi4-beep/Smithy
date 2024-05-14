@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 from lib.options.exercise_bottom import exercise_bottom
 from lib.options.skirt import skirt

@@ -1,3 +1,3 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 facial_hair = OptionsList('facial hair', '')

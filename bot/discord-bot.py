@@ -1,6 +1,5 @@
 import discord
 from discord.ext import commands
-from dotenv import load_dotenv
 
 from lib.tools.standard import *
 
@@ -13,7 +12,7 @@ intents = discord.Intents.all()
 class Infinity(commands.Bot):
     cog_load_order = [
         'lib.discord.cogs.debug_cog',
-        'lib.discord.cogs.forum_manager'
+        'lib.discord.cogs.infinity_dice'
     ]
     deactivated_cogs = [
         'lib.discord.cogs.invokeai_cog'

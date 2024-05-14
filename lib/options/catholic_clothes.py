@@ -1,4 +1,4 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 catholic_clothes = OptionsList('priest collar',
                                'priest clothes',

@@ -1,3 +1,3 @@
-from lib.prompt import OptionsList
+from lib.invokeautomater.prompt import OptionsList
 
 stockings = OptionsList('stockings', 'no stockings')

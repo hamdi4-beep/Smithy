@@ -77,8 +77,8 @@ class KankeiForceSimulation:
                 # Assign velocities based on force directions
                 for force_dir in force_directions[i]:
                     new_velocity = deepcopy(particle.velocity.to_numpy())  # Copy original velocity
-                    new_velocity += np.linalg.norm(
-                        particle.velocity.to_numpy()) * force_dir.  # Add force direction velocity component
+                    velocity_offset = np.linalg.norm(particle.velocity.to_numpy()) * force_dir
+                    new_velocity += velocity_offset  # Add force direction velocity component
                     self.kankei.add_friendster(deepcopy(friendster),
                                                deepcopy(new_particle))  # Add new particle to the network
 

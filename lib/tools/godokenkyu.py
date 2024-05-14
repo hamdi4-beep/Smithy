@@ -114,7 +114,7 @@ class CartesianProduct(Godo):
 
 class KPermutations(Godo):
     """
-    Computes k-permutations for the iterable.
+    Computes growth_rate-permutations for the iterable.
     Inherits the Godo abstract class and implements its abstract methods.
     """
 
