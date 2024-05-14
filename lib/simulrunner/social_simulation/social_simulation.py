@@ -20,6 +20,7 @@ class KankeiForceSimulation:
             SpringForce(spring_constant=1e4, rest_length=5),
             DampingForce(damping_coefficient=0.1)
         ]
+        self.c_squared = (299792458 ** 2)  # Speed of light squared
 
     def apply_forces(self):
         """
@@ -40,10 +41,28 @@ class KankeiForceSimulation:
                     if isinstance(force, (
                             GravitationalForce, ElectromagneticForce, SpringForce, HigherStrongerFasterForce,
                             StrongNuclearForce)):
-                        calculated_force = force.calculate(particle1, particle2)[
-                                           :3]  # This function returns a Derek, which has N dimensions, we only want the first 3
-                        total_forces[i] += calculated_force  # Apply force to particle i
-                        total_forces[j] -= calculated_force  # Apply opposite force to particle j
+                        try:
+                            calculated_force = force.calculate(particle1, particle2)[:3]
+                            calculated_force = np.clip(calculated_force, -self.c_squared, self.c_squared)
+                        except RuntimeWarning:
+                            # Default to speed of light squared in the direction of displacement
+                            displacement = particle2.position - particle1.position
+                            direction = displacement / np.linalg.norm(displacement)
+                            calculated_force = direction * self.c_squared if np.dot(direction,
+                                                                                    displacement) > 0 else direction * -self.c_squared
+
+                        # Update forces safely, handling overflow
+                        try:
+                            total_forces[i] += calculated_force
+                            total_forces[i] = np.clip(total_forces[i], -self.c_squared, self.c_squared)
+                        except RuntimeWarning:
+                            total_forces[i] = np.sign(calculated_force) * self.c_squared
+
+                        try:
+                            total_forces[j] -= calculated_force
+                            total_forces[j] = np.clip(total_forces[j], -self.c_squared, self.c_squared)
+                        except RuntimeWarning:
+                            total_forces[j] = np.sign(calculated_force) * -self.c_squared
 
         # Apply single-body forces like damping
         for i in range(n):
@@ -83,6 +102,7 @@ if __name__ == "__main__":
 
 
     try:
+        raise ValueError("Intentional Failure")  # Force a reload of the network
         kankei.load()  # Attempt to load an existing network
         friendsters = [data['friendster'] for node, data in kankei.network.nodes(data=True)]
         print(f'Loaded Kankei with {len(kankei.network.nodes())} nodes and {len(kankei.network.edges())} edges')
@@ -90,8 +110,9 @@ if __name__ == "__main__":
         print(f"Error loading Kankei: {e}")
         brain_factory = BrainFactory(number_of_brains=24)  # Reduced number for testing
         friendster_factory = FriendsterFactory(directory, brain_factory)
-        kankei.create_network(friendsters)  # Create the network if not loadable
         friendsters = list(friendster_factory)  # Generate friendsters
+        kankei.create_network(friendsters)  # Create the network if not loadable
+
 
     kankei_force_simulation = KankeiForceSimulation(
         kankei)  # Initialize the kankei_force_simulation with the Kankei instance

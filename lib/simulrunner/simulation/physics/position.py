@@ -225,7 +225,16 @@ class Derek:
         # print('Derek:',self, 'Other:',other)
         if isinstance(other, (int, float)):  # Handle scalar multiplication
             # Return a new instance where each dimension is scaled by the scalar value
-            return Derek({k: v * other for k, v in self.data.items()})
+            dimensions = {}
+            for key, value in self.data.items():
+                try:
+                    dimensions[key] = value * other
+                except RuntimeWarning:
+                    projected = self._predict_overflow(value, other)
+                    dimensions[key] = projected
+
+            return Derek(**dimensions)
+
         elif isinstance(other, Derek):  # Handle vector operations
             # Dot product
             dot_product = sum(self[k] * other[k] for k in self.data if k in other.data)
@@ -294,3 +303,20 @@ class Derek:
             return Derek({k: self.data.get(k, 0) / other.data.get(k, 1) for k in self.data})
         else:
             raise TypeError(f"Unsupported operand type for /: 'Derek' and '{type(other).__name__}'")
+
+    def _predict_overflow(self, value, multiplier):
+        max_float = np.finfo(np.float64).max
+        min_float = np.finfo(np.float64).min
+
+        # Checking if the product might overflow without performing it directly
+        if multiplier == 0:
+            return 0.0
+        if abs(value) > max_float / abs(multiplier):
+            # Result would overflow
+            return max_float if value * multiplier > 0 else min_float
+        if abs(value) < min_float / abs(multiplier):
+            # Result would underflow
+            return 0.0
+
+        # Safe to perform the multiplication
+        return value * multiplier

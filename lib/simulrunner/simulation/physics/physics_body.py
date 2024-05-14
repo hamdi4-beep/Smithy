@@ -5,7 +5,7 @@ from lib.simulrunner.simulation.physics.position import Derek
 from lib.tools.standard import *
 
 
-class PhysicsBody:
+class Particle:
     def __init__(self, mass, position, velocity, charge=0, axis_boundary=None):
         self.mass = mass
         self.position = Derek(position, axis_boundary=axis_boundary)
@@ -14,7 +14,7 @@ class PhysicsBody:
         self.charge = charge
 
     def __repr__(self):
-        return f"PhysicsBody(mass={self.mass}, position={self.position}, momentum={self.momentum}, charge={self.charge})"
+        return f"Particle(mass={self.mass}, position={self.position}, momentum={self.momentum}, charge={self.charge})"
 
     def __getitem__(self, key):
         """
@@ -43,17 +43,6 @@ class PhysicsBody:
         self.position += self.velocity * dt
 
 
-class Particle(PhysicsBody):
-
-    def apply_force(self, force, dt):
-        """
-        Update the particle's velocity based on a force applied over a time interval dt.
-        """
-        acceleration = force / self.mass
-        self.velocity += acceleration * dt
-
-    def __repr__(self):
-        return f"Particle(mass={self.mass}, position={self.position}, velocity={self.velocity}, charge={self.charge})"
 
 
 class PhysicsBodyFactory:
@@ -99,12 +88,12 @@ class PhysicsBodyFactory:
         position = [chaos_helper.uniform(*self.position_range) for _ in range(5)]  # Assuming 5D position
         velocity = [chaos_helper.uniform(*self.velocity_range) for _ in range(5)]  # Assuming 5D velocity
         charge = chaos_helper.uniform(*self.charge_range)
-        return PhysicsBody(mass=mass,
-                           position=position,
-                           velocity=velocity,
-                           charge=charge,
-                           axis_boundary=self.axis_boundary,
-                           radius=self.radius)
+        return Particle(mass=mass,
+                        position=position,
+                        velocity=velocity,
+                        charge=charge,
+                        axis_boundary=self.axis_boundary,
+                        radius=self.radius)
 
     def __iter__(self):
         return self

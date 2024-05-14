@@ -1,5 +1,8 @@
+import warnings
+
 import numpy as np
 
+warnings.filterwarnings("error")
 
 # Base class for forces
 class Force:
@@ -81,11 +84,13 @@ class HigherStrongerFasterForce(Force):
     """
     This force grows exponentially stronger with increasing distance, but falls off to zero
     as the distance approaches zero, as mediated by a wave function `psi`.
+    The force magnitude is capped at +/- the speed of light squared to prevent unbounded forces.
     """
-
+    c = 299792458
     def __init__(self, strength_constant, psi):
         self.s = strength_constant  # Base strength of the force
         self.psi = psi  # Wave function that defines the behavior of the force near zero distance
+        self.c_squared = self.c ** 2  # Speed of light squared (in meters per second squared)
 
     def calculate(self, body1, body2):
         displacement = (body2['position'] - body1['position'])
@@ -93,9 +98,13 @@ class HigherStrongerFasterForce(Force):
         if distance == 0:
             return np.zeros(3)  # Avoid division by zero and infinite forces at zero distance
 
-        # Force calculation: exponentially increases with distance, mediated by psi at small distances
-        force_magnitude = self.s * np.exp(distance) * self.psi(distance)
-        force_direction = displacement / distance
+        # Calculate force magnitude using an exponential function moderated by a wave function `psi`
+        # The force magnitude is limited by the negative and positive speed of light squared.
+        try:
+            force_magnitude = self.s * np.exp(distance) * self.psi(distance)
+        except RuntimeWarning as re:
+            force_magnitude = self.c_squared
+        force_direction = displacement / distance if distance != 0 else np.zeros(3)
 
         return force_direction * force_magnitude
 
