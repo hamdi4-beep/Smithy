@@ -4,6 +4,7 @@ import requests
 
 base_url = 'http://192.168.1.121:9090/api/v2'
 enqueue_url = f'{base_url}/queue/default/enqueue_batch'
+default_queue_url = f'{base_url}/queue/default'
 models_url = f'{base_url}/models/'
 
 

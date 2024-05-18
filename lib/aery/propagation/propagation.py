@@ -7,7 +7,7 @@ import numpy as np
 import spacy
 from scipy.special import airy
 
-from lib.aery.brainiac.brain import Brain
+from lib.aery.brainiac.braincell import Braincell
 from lib.aery.wave_functions.object import WaveFunction
 
 
@@ -45,7 +45,7 @@ class WavePropagation:
         self.k0 = k0  # Wave number of the initial wave packet
         self.E = E  # Energy of the particle
         self.wave_function = wave_function
-        self.brain = Brain(WaveFunction(wave_function))
+        self.brain = Braincell(WaveFunction(wave_function))
 
         # Set up the grid
         N = 300  # Number of grid points

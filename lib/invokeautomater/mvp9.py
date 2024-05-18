@@ -1,7 +1,4 @@
 import random
-import time
-
-import requests
 
 from lib.invokeautomater.custom_types import Graph, Batch, PostData
 from lib.invokeautomater.prompt import (OptionsList, PromptMixer)
@@ -22,9 +19,9 @@ from lib.options.person import person
 from lib.options.race import race
 from lib.options.sex_actions import gangbang, gloryhole, masturbation
 from lib.options.situation import situation
-from lib.options.species import species
 from lib.options.stockings import stockings
 from lib.options.top import woman_top
+from lib.tools.standard import *
 from loras import lora_list
 
 
@@ -43,6 +40,7 @@ def get_prompt():
     sex_block_2 = f'{brutal_sex}, {bondage}'
     vanilla_sex = f'{masturbation} loving sex romantic'
     stripping = f'stripping pole exotic dancing'
+    cum = f'{OptionsList('loads', 'buckets', 'tubs', 'a downpour', 'oceans', 'a lake')} of cum'
 
     sex_happening = OptionsList(brutal_sex, fucked_by, sex_block_2, brutal_gangbang,
                                 brutal_gloryhole, vanilla_sex, stripping)
@@ -50,8 +48,11 @@ def get_prompt():
     situation_block = f'{sex_happening}, {situation}, {selected_location}, {lighting}'
     # TODO: Refactor comments
     # Jordyn Characters
-    generic_prompt = f'eager, slutty,{species} {race} {person} {brutal} sex  cunt , {collar}, makeup, {eye_color} eyes,  {location}, {lighting}, tiny micro skimpy {color} {woman_top} and {color} {bottom}, {stockings}, {color} hair, {chastity}'
-    vanessa = f'slutty, human, asian, chinese, 19 year old woman, vault-tec, fallout, vault dweller, vault suit, brown hair, cleavage, armor'
+    generic_prompt = f'eager, slutty, {race} {person} {brutal} sex  cunt , {collar}, makeup, {eye_color} eyes,  {location}, {lighting}, tiny micro skimpy {color} {woman_top} and {color} {bottom}, {stockings}, {color} hair, {chastity}'
+    vanessa = f'nuclear apocalypse slutty, human, asian, chinese, 19 year old woman, , super long brown hair, cleavage, '
+    vault_dweller_vanessa = f'{vanessa} vault-tec, fallout, vault dweller, vault suit, armor'
+    bound_vanessa = f'{vanessa}, naked, iron slave collar, {bondage}'
+    shredded_vanessa = f'{vanessa}, shredded bloodied beaten bitten clothes torn to pieces'
     anti_words = [
         'score_6', 'score_5', 'score_4', 'pony', 'gaping', 'censored', 'furry',
         'white and black style', 'comic', 'panels', '3d, eyes_closed, closed',
@@ -62,12 +63,12 @@ def get_prompt():
 
     negative_prompt = ', '.join(anti_words)
 
-    jordyn_characters = [generic_prompt, vanessa]
+    jordyn_characters = [generic_prompt, vanessa, bound_vanessa, vault_dweller_vanessa, shredded_vanessa]
 
     positive_prompt_mixer = PromptMixer(
         characters=jordyn_characters,
         situations=[brutal_sex, sex_block_2, sex_happening,
-                    situation_block, situation, bondage],
+                    situation_block, situation, bondage, cum],
 
     ).prompts
 
@@ -76,8 +77,9 @@ def get_prompt():
 
 
 if __name__ == "__main__":
-    num_images = 5000
+    num_images = 300
     remix_every = 15
+    prepend = True  # Insert at the top of the queue
     num_styles = num_images // remix_every
     bad_request = False
 
@@ -85,11 +87,11 @@ if __name__ == "__main__":
     while images_submitted < num_images:
         lora_nodes = []  # Create a new list of LoRa nodes for each batch
         num_loras = random.randint(1, 4)
-        new_node = create_lora_node('add-detail-xl', random.uniform(0, 2))
-        lora_nodes.append(new_node)
+        # new_node = create_lora_node('add-detail-xl', random.uniform(0, 2))
+        # lora_nodes.append(new_node)
         for _ in range(num_loras):
-            lora_name = random.choice(lora_list)
-            new_node = create_lora_node(lora_name, random.uniform(-0.2, 1.2))
+            lora_name, hashvalue, key = random.choice(lora_list)
+            new_node = create_lora_node(lora_name, hashvalue, key, random.uniform(-0.2, 1.2))
             lora_nodes.append(new_node)
 
         start = time.time()
@@ -108,14 +110,27 @@ if __name__ == "__main__":
 
             graph = Graph('sdxl_text_to_image_graph', organic_nodes, organic_edges)
             batch = Batch(organic_data, graph, runs=1)
-            synthetic_post_data = PostData(batch, prepend=True)
-            # Send synthetic_post_data to the server or process it further
+            synthetic_post_data = PostData(batch, prepend=prepend)
 
+            # print('.\n.\n.\n')
+            # dprint(positive_prompt, pprinted=True)
+            quickwrite(positive_prompt + '\n\n', filename='prompts.txt', append=True)
+            # print('.\n.\n.\n')
+
+            # Short Circuit because the API changed
+            images_submitted += 1
+            continue
+            # Unreachable Code
+            # Send synthetic_post_data to the server or process it further
             url = 'http://192.168.1.121:9090/api/v1/queue/default/enqueue_batch'
             response = requests.post(url, json=synthetic_post_data.json)
             # print(response.status_code, num_loras)
             if response.status_code == 422:
                 bad_request = True
+            # For debugging, failures happen often enough we don't care
+            # if response.status_code > 299:
+            #     dprint(response.json(), is_json=True)
+            #     response.raise_for_status()
             else:
                 images_submitted += 1
             # pprint(response.json())

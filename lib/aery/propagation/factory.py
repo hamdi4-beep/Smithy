@@ -4,7 +4,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 from scipy.special import airy
 
-from lib.aery.brainiac.brain import Brain
+from lib.aery.brainiac.braincell import Braincell
 from lib.aery.propagation.propagation import WavePropagation
 from lib.aery.wave_functions.factory import WaveFunctionFactory
 from lib.aery.wave_functions.object import WaveFunction
@@ -15,12 +15,12 @@ class PropagationFactory:
     """
     A factory that vends out WavePropagation objects
     from which wave_functions are derived.
-    Powered by Aery's Brain
+    Powered by Aery's Braincell
     """
 
     def __init__(self, number=10, **kwargs):
         self.number = number
-        self.brain = Brain(WaveFunction(airy))  # Assuming Brain and WaveFunction are correctly implemented
+        self.brain = Braincell(WaveFunction(airy))  # Assuming Braincell and WaveFunction are correctly implemented
         self.operator = kwargs.get('operator', 'add')  # Default operator is 'add'
         self.wave_function_factory = WaveFunctionFactory()
 

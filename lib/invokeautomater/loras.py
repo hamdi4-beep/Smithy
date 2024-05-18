@@ -2,7 +2,7 @@ from lib.invokeautomater.constants import base_model
 from lib.invokeautomater.custom_types import Edge, Node
 from lib.invokeautomater.invoke import list_sdxl_loras
 
-lora_list = [x['name'] for x in list_sdxl_loras()]
+lora_list = [(x['name'], x['hash'], x['key']) for x in list_sdxl_loras()]
 
 lora_nodes = [
     Node('lora_loader_add-detail-xl', 'sdxl_lora_loader', is_intermediate=True,

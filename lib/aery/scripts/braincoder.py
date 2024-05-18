@@ -9,7 +9,7 @@ except ImportError:
 
 if __name__ == "__main__":
     directory_path = make_path_exist(relative_project_temp_path(), 'brains')
-    num_brains_to_mint = 12 * 8
+    num_brains_to_mint = 12
     brain_ids = []
     for i in tqdm(range(num_brains_to_mint)):
         try:

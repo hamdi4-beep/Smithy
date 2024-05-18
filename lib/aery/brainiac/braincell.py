@@ -11,7 +11,7 @@ from lib.aery.wave_functions.utils import combine_wave_functions
 from lib.tools.file_tools.files import find_project_root
 
 
-class Brain:
+class Braincell:
     """
     This class forms the abstract model of a "Brain" in the context of a quantum probabilistic model.
     The brain has a wave function and can use that wave function to generate random numbers and
@@ -26,7 +26,7 @@ class Brain:
     Example Usage::
         >>> def func(x):
         >>>     return np.sin(x)  # Simple sine wave function
-        >>> brain = Brain(func)
+        >>> brain = Braincell(func)
         >>> print(brain.evaluate(1))  # Evaluate the wave function at a point
         >>> print(brain.choice([1,2,3,4,5]))  # Make a probabilistic choice from a list
     """
@@ -51,9 +51,25 @@ class Brain:
         self.evaluate(self.nlp(text).vector)
 
     def evaluate(self, x: float) -> None:
-        self.psi_banana = self.normalize(self.PDF(self.wave_function(x)))
+        # These type annotations are hella useful, coming in after 2 years
+        num_sides_on_a_cube = 6  # Best Practice: No Magic Values
+        magic_number = 6  # This number is an arbitrary constant
+        total_hypothetical_sides = num_sides_on_a_cube * magic_number  # This is merely an approximation, a "visualization", that's why it can be random
+        psi_values = np.array([self.wave_function(x) for x in range(
+            total_hypothetical_sides)])  # Many pieces of documentation will erroneously call this a psi function, but it's not. Because if you inspect it in the debugger, or with print, it's a list.
+        probability_density = self.PDF(psi_values)  # No idea what a probability density is
+        self.psi_banana = self.normalize(probability_density)  # Ordinary normalization on the probability density
 
     def PDF(self, psi_value: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
+        """
+        Probability density function.
+
+        This is a seemingly completely random set of mathematical operations that make
+        the probability work
+
+        (Past Jordyn knows how this works, but the Jordyn of 2024 is writing this, and she does not know)
+        :param psi_value: NOT a psi function, this is the OUTPUT of a psi function, or wave function, it can be a single value or an array of values
+        """
         return np.abs(psi_value) ** 2
 
     def normalize(self, probability_density: np.ndarray) -> np.ndarray:
@@ -112,15 +128,15 @@ class Brain:
             index = self.randint(0, len(iterable))
             yield index, iterable[index]
 
-    def combine(self, partner: 'Brain', fetus_size: int = 10) -> 'Brain':
+    def combine(self, partner: 'Braincell', fetus_size: int = 10) -> 'Braincell':
         wave_function = combine_wave_functions((self.wave_function, partner.wave_function))
-        return Brain(wave_function, fetus_size)
+        return Braincell(wave_function, fetus_size)
 
     def ranked_choice(self, choices):
         rankings = {}
         for choice in choices:
             self.read_text(choice)  # Assumed to be self.read_text, correct to the method's actual name if different
-            ranking = self.so_random()  # This generates a ranking based on the Brain's wave function
+            ranking = self.so_random()  # This generates a ranking based on the Braincell's wave function
             rankings[choice] = ranking
         return rankings
 

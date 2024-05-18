@@ -26,7 +26,7 @@ class BrainVendor:
 
     def get_brain(self, index):
         if index < 0 or index >= len(self.brains):
-            raise IndexError("Brain index out of range")
+            raise IndexError("Braincell index out of range")
         return self.brains[index]
 
     def __getitem__(self, index):
@@ -47,13 +47,13 @@ if __name__ == "__main__":
         plt.bar(frequencies.keys(), frequencies.values())
         plt.xlabel('Alphabet Letter')
         plt.ylabel('Frequency')
-        plt.title('Brain choice frequency')
+        plt.title('Braincell choice frequency')
         plt.show()
 
     for _ in range(len(brain_factory)):
         frequencies = Counter()
         for _ in range(samples_per_brain):
-            chosen_char = chaos.choice(alphabet)
+            chosen_char = random.choice(alphabet)
             frequencies[chosen_char] += 1
 
         plt.bar(frequencies.keys(), frequencies.values())

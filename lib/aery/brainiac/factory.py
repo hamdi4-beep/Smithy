@@ -4,12 +4,14 @@ from collections import Counter
 
 import matplotlib.pyplot as plt
 
-from lib.aery.brainiac.brain import Brain
+from lib.aery.brainiac.braincell import Braincell
 from lib.aery.wave_functions.factory import WaveFunctionFactory
 
 
 class BrainFactory:
-    def __init__(self, number_of_brains=10, wave_function_factory=None, sizes=None):
+    def __init__(self, number_of_brains=10, wave_function_factory=None, sizes=None, names=None):
+        if names is not None and names is not None and len(names) != number_of_brains:
+            raise ValueError('Number of brains must equal the number of brains, for the moment')
         self.number_of_brains = number_of_brains
         self.sizes = sizes if sizes and len(sizes) == number_of_brains else [300] * number_of_brains
         self.wave_function_factory = wave_function_factory if wave_function_factory else WaveFunctionFactory(number=number_of_brains)
@@ -18,12 +20,12 @@ class BrainFactory:
     def _create_brains(self):
         brains = []
         for size, wave_function in zip(self.sizes, self.wave_function_factory):
-            brains.append(Brain(wave_function, size=size))
+            brains.append(Braincell(wave_function, size=size))
         return brains
 
     def get_brain(self, index):
         if index < 0 or index >= self.number_of_brains:
-            raise IndexError("Brain index out of range")
+            raise IndexError("Braincell index out of range")
         return self.brains[index]
 
     def __getitem__(self, index):
@@ -50,7 +52,7 @@ if __name__ == "__main__":
         plt.bar(frequencies.keys(), frequencies.values())
         plt.xlabel('Alphabet Letter')
         plt.ylabel('Frequency')
-        plt.title('Brain choice frequency')
+        plt.title('Braincell choice frequency')
         plt.show()
 
     # Do the sampling with random.choice and plot results

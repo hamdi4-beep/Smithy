@@ -3,7 +3,7 @@ import spacy
 from matplotlib import pyplot as plt
 from scipy.special import airy
 
-from lib.aery.brainiac.brain import Brain
+from lib.aery.brainiac.braincell import Braincell
 from lib.aery.wave_functions.object import WaveFunction
 from lib.aery.wave_functions.utils import combine_wave_functions
 from lib.kaizen.decorators.kaizenify import kaizenify
@@ -12,13 +12,13 @@ from lib.kaizen.decorators.kaizenify import kaizenify
 class WaveFunctionFactory:
     """
     A factory that vends out wave functions
-    powered by Aerys's Brain
+    powered by Aerys's Braincell
     """
 
     @kaizenify
     def __init__(self, number=100, max_complexity=10, **kwargs):
         self.number = number
-        self.brain = Brain(WaveFunction(airy))
+        self.brain = Braincell(WaveFunction(airy))
         self.operator = kwargs.get('operator')
 
     def __getitem__(self, index):
