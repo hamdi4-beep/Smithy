@@ -2,6 +2,8 @@ import itertools
 import os
 import random
 import string
+import warnings
+from copy import deepcopy
 from typing import Callable, List, Union, Optional, Iterable, Tuple, Any, Iterator
 
 import numpy as np
@@ -10,6 +12,8 @@ import spacy
 from lib.aery.wave_functions.utils import combine_wave_functions
 from lib.tools.file_tools.files import find_project_root
 
+warnings.filterwarnings('default',
+                        category=RuntimeWarning)  # We get warnings when the inbreeding coefficient gets too high, but we have controls for that
 
 class Braincell:
     """
@@ -36,29 +40,62 @@ class Braincell:
         names = f.read().splitlines()
     alphanumeric = string.ascii_uppercase + string.ascii_letters
 
-
-    def __init__(self, wave_function: Callable[[float], float], size: int = 300) -> None:
+    def __init__(self, wave_function: Callable[[float], float], size: int = 42_000) -> None:
         if wave_function is None:
             raise ValueError('WaveFunction cannot be None')
         self.wave_function = wave_function
         x = np.arange(size)
+        self.short_term_memory = []
         self.psi_values = self.wave_function(x)
         self.psi_banana = self.normalize(self.PDF(self.psi_values))
         self.brain_id = ''.join([random.choice(self.alphanumeric) for _ in range(4)])
         self.name = f'{random.choice(self.names)}-{self.brain_id}'
+        self.xp = 0
+
 
     def read_text(self, text):
-        self.evaluate(self.nlp(text).vector)
+        words = text.split(' ')
+        self.evaluate(*[self.nlp(text).vector for text in words])
 
-    def evaluate(self, x: float) -> None:
+    def encode_memories(self):
+        """
+        This function is destructive, it reads the short term memory
+        into the long term memory
+        :return:
+        """
+        while self.short_term_memory:
+            value = self.short_term_memory.pop()
+            self.psi_banana = self.tile_multiply(self.psi_banana, value)
+
+    def tile_multiply(self, a, b):
+        tiled_a, tiled_b = self.tile_to_common_shape(a, b)
+        return tiled_a * tiled_b
+
+    def stack_and_apply_wave_function(self, *args):
+        # Stack the arrays to create an array of shape (300, N)
+        arrays = [self.tile_to_common_shape(a, b) for a, b in zip(args, args[1:])]
+        stacked_array = np.stack(arrays)
+
+        # Initialize an array to hold the results of shape (300,)
+        result = np.empty(stacked_array.shape[0])
+
+        # Apply the wave function to each column (stack of values)
+        for i in range(stacked_array.shape[0]):
+            result[i] = self.wave_function(stacked_array[i, :])[0]
+
+        return result
+
+    def evaluate(self, *args) -> None:
+        self.xp += 1  # We gain xp from reading
         # These type annotations are hella useful, coming in after 2 years
-        num_sides_on_a_cube = 6  # Best Practice: No Magic Values
-        magic_number = 6  # This number is an arbitrary constant
-        total_hypothetical_sides = num_sides_on_a_cube * magic_number  # This is merely an approximation, a "visualization", that's why it can be random
-        psi_values = np.array([self.wave_function(x) for x in range(
-            total_hypothetical_sides)])  # Many pieces of documentation will erroneously call this a psi function, but it's not. Because if you inspect it in the debugger, or with print, it's a list.
+        psi_values = self.stack_and_apply_wave_function(
+            *args)  # Many pieces of documentation will erroneously call this a psi function, but it's not. Because if you inspect it in the debugger, or with print, it's a list.
         probability_density = self.PDF(psi_values)  # No idea what a probability density is
-        self.psi_banana = self.normalize(probability_density)  # Ordinary normalization on the probability density
+        self.short_term_memory.append(deepcopy(self.psi_banana))
+        integrated_memory = self.tile_multiply(self.stack_and_apply_wave_function(*self.short_term_memory),
+                                               probability_density)  # Integrating with our memory
+        integrated_memory = integrated_memory.reshape(-1)[-128_000:]
+        self.psi_banana = self.normalize(integrated_memory)  # Ordinary normalization
 
     def PDF(self, psi_value: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
         """
@@ -73,10 +110,44 @@ class Braincell:
         return np.abs(psi_value) ** 2
 
     def normalize(self, probability_density: np.ndarray) -> np.ndarray:
-        return probability_density / np.sum(probability_density)
+        return probability_density / np.sum(
+            probability_density)  # Throws a runtime warning when the inbreeding coefficient gets too high
+
+    def custom_cdf(self, x):
+        """
+        Custom cumulative distribution function (CDF).
+        Example: a triangular distribution centered at the middle of the range.
+        """
+        center = len(self.psi_banana) / 2
+        if x < center:
+            return (x ** 2) / (center ** 2)
+        else:
+            return 1 - ((len(self.psi_banana) - x) ** 2) / (center ** 2)
+
+    def inverse_custom_cdf(self, u):
+        """
+        Inverse of the custom Cumulative Distribution Funtion.
+        """
+        center = len(self.psi_banana) / 2
+        if u < 0.5:
+            return center * np.sqrt(u)
+        else:
+            return len(self.psi_banana) - center * np.sqrt(1 - u)
 
     def so_random(self) -> float:
-        return np.random.choice(np.linspace(0, 1, len(self.psi_banana)), p=self.psi_banana)
+        """
+        Generate random numbers based on a custom probability distribution using inverse transform sampling.
+        """
+        # Generate a uniform random number
+        u = np.random.rand()
+
+        # Apply the inverse custom CDF to generate a custom-distributed random number
+        custom_value = self.inverse_custom_cdf(u)
+
+        # Ensure the value stays within the bounds of psi_banana indices
+        custom_value = min(max(custom_value, 0), len(self.psi_banana) - 1)
+
+        return custom_value / len(self.psi_banana)
 
     def uniform(self, start: float, end: float) -> float:
         if start == end:
@@ -128,7 +199,7 @@ class Braincell:
             index = self.randint(0, len(iterable))
             yield index, iterable[index]
 
-    def combine(self, partner: 'Braincell', fetus_size: int = 10) -> 'Braincell':
+    def combine(self, partner: 'Braincell', fetus_size: int = 42_000) -> 'Braincell':
         wave_function = combine_wave_functions((self.wave_function, partner.wave_function))
         return Braincell(wave_function, fetus_size)
 
@@ -147,3 +218,31 @@ class Braincell:
         selected_choice = max(rankings, key=rankings.get)  # Get the choice with the highest rank
         return selected_choice, rankings[selected_choice]
 
+    def tile_to_common_shape(self, a, b):
+        """
+        This function belongs in a utility module somewhere
+        :param b:
+        :return:
+        """
+        # Get the shapes of both arrays
+        shape_a = np.array(a.shape)
+        shape_b = np.array(b.shape)
+
+        # Calculate the number of dimensions after aligning the shapes
+        if len(shape_a) > len(shape_b):
+            shape_b = np.pad(shape_b, (len(shape_a) - len(shape_b), 0), mode='constant', constant_values=1)
+        elif len(shape_a) < len(shape_b):
+            shape_a = np.pad(shape_a, (len(shape_b) - len(shape_a), 0), mode='constant', constant_values=1)
+
+        # Calculate the lcm of each dimension to find the minimum common shape
+        lcm_shape = np.lcm(shape_a, shape_b)
+
+        # Calculate repetitions needed for each array
+        reps_a = lcm_shape // shape_a
+        reps_b = lcm_shape // shape_b
+
+        # Tile arrays to match the lcm shape
+        tiled_a = np.tile(a, reps_a)
+        tiled_b = np.tile(b, reps_b)
+
+        return tiled_a, tiled_b

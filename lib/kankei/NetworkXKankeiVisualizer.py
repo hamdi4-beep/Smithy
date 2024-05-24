@@ -40,7 +40,7 @@ class NetworkXKankeiVisualizer(KankeiVisualizer):
         # Format the filename with zero padding and save the figure.
         file_number = str(n).zfill(4)
         plt.savefig(f"{self.image_directory}/network_poster_{file_number}.png", format='png', dpi=300)
-        # Close the plot to free up memory.
+        # Close the plot to free up short_term_memory.
         plt.close()
 
     def sample_and_visualize_subgraph(self, sample_size=10, experiment_number=0):

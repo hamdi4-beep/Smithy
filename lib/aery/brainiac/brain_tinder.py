@@ -95,7 +95,7 @@ def visualize_network(G, n=0):
 
     # Save the figure to a file
     plt.savefig(f"{directory}/network_poster_{n}.png", format='png', dpi=300)
-    plt.close()  # Close the figure to free up memory
+    plt.close()  # Close the figure to free up short_term_memory
 
 if __name__ == "__main__":
     change_to_project_root()
