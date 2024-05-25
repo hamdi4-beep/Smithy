@@ -1,8 +1,10 @@
 import random
 
 import matplotlib.pyplot as plt
+from tqdm import tqdm
 
-from lib.tools.standard import *
+from lib.aery.friendsters.friendster_vendor import FriendsterVendor
+from lib.tools.file_tools.files import make_path_exist, relative_project_temp_path
 
 # Generate 10,000 random integers between 1 and 100
 friendsters = [friendster for friendster in
@@ -27,17 +29,17 @@ seed_strings = [
     "Live, laugh, love"
 ]
 for i, seed in tqdm(enumerate(seed_strings)):
-    friendster.listen(f"{i}:{seed}")
+    friendster.listen(f"{i}:{seed} and sex balls")
     # print(len(friendster.brain.psi_banana))
 
-for i in tqdm(range(10_000)):
-    random_numbers.append(friendsters[0].brain.randint(1, 10_000))
+for i in tqdm(range(1000)):
+    random_numbers.append(friendsters[0].brain.so_random())
 
 # Create histogram
 plt.hist(random_numbers, bins=200, edgecolor='black')
 
 # Add title and labels
-plt.title(f'Histogram of 10,000 Random Integers From {chaos_helper.name}')
+plt.title(f'Histogram of 10,000 Random Integers From {friendster.name}')
 plt.xlabel('Value')
 plt.ylabel('Frequency')
 
