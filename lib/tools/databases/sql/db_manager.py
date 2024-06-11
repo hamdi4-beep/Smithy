@@ -20,6 +20,9 @@ class DBManager:
         query = table.insert().values(data)
         self.session.execute(query)
 
+    def insert_bulk_data(self, data):
+        self.session.bulk_save_objects(data)
+
     def commit(self):
         self.session.commit()
 

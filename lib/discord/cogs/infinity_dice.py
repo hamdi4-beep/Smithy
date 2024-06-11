@@ -5,8 +5,8 @@ from lib.very_large_dice.vld import PossessedDice
 
 # Initialize the brains and dice outside of the class to persist state across commands
 brains = [brain for brain in BrainVendor(make_path_exist(relative_project_temp_path(), 'brains'))]
-hammer_name = 'Vivian-SGND'
-anvil_name = 'Sibby-tRRU'
+hammer_name = 'Vivian-UuMF'
+anvil_name = 'Sibby-qTrs'
 
 hammer_brain, anvil_brain = [brain for brain in brains if brain.name in {hammer_name, anvil_name}]
 hammer_dice = PossessedDice(hammer_brain, 1024)
@@ -32,12 +32,12 @@ class PossessedDiceCog(commands.Cog):
     @commands.command()
     async def roll_hammer(self, ctx):
         result = self.roll('hammer')
-        await ctx.reply(f"Hammer roll: {result.value} at {result.timestamp}")
+        await ctx.reply(f"Hammer roll: {result}")
 
     @commands.command()
     async def roll_anvil(self, ctx):
         result = self.roll('anvil')
-        await ctx.reply(f"Anvil roll: {result.value} at {result.timestamp}")
+        await ctx.reply(f"Anvil roll: {result}")
 
     @commands.command()
     async def ask_vivian(self, ctx, *, text):

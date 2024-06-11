@@ -1,4 +1,12 @@
-from lib.tools.standard import *
+import os
+import random
+import string
+from collections import Counter
+
+import dill
+from matplotlib import pyplot as plt
+
+from lib.tools.constants import brains_dir
 
 
 class BrainVendor:
@@ -12,6 +20,7 @@ class BrainVendor:
     def _load_brains(self):
         brains = []
         if not os.path.exists(self.brains_dir):
+            print('No brains found')
             return brains
         for file in os.listdir(self.brains_dir):
             filepath = os.path.join(self.brains_dir, file)

@@ -8,6 +8,7 @@ try:
     from tqdm import tqdm
     from lib.aery.brainiac.factory import BrainFactory
     from lib.aery.brainiac.vendor import BrainVendor
+    from lib.aery.friendsters.friendster_vendor import FriendsterVendor
     from lib.kaizen.decorators.kaizenify import kaizenify
     from lib.tools.cli import dprint
     from lib.tools.file_tools.files import (change_to_project_root,
@@ -24,6 +25,7 @@ try:
     from matplotlib import pyplot as plt
     from dotenv import load_dotenv
     import datetime
+    from rich import print as rprint
 
     not_isoformat = "%Y-%m-%dT%H.%M.%S.ms%f"
     seaborn.set_theme(context='poster', style='darkgrid')

@@ -1,0 +1,11 @@
+base_model = 'sdxl'
+model_name = 'ponyDiffusionV6XL_v6StartWithThisOne'
+vae_model_name = 'sdxl-1-0-vae-fix'
+long_side = 1368
+short_side = 768
+cfg_rescale_multiplier = 0.5
+cfg_scale = 7.5
+scheduler = 'dpmpp_2m'
+steps = 42
+score_positive = 'score_9, score_8_up, score_7_up, masterpiece quality, fully rendered, full color, zPDXL, '
+output_images_folder = 'C:/Users/total/invokeai/outputs/images'

@@ -36,17 +36,19 @@ class ChatGPTConversation:
 
     def add_message(self, message: ChatGPTMessage):
         self.messages.append(message)
+        if len(self.messages) % 5 == 0:  # every 5 messages
+            self.add_system_message(self.system_prompt)
+        if len(self.messages) > 100:
+            self.messages = self.messages[-100:]
+
+    def add_system_message(self, message: str):
+        self.messages.append(ChatGPTMessage(role="system", content=message))
 
     def generate_response(self):
         # convert Zot template for usage in conversation
-        system_message = {
-            "role": "system",
-            "content": self.system_prompt
-        }
 
         # Convert message objects to dictionaries
         messages = [msg.json for msg in self.messages]
-        messages = [system_message] + messages
 
         response = openai_client.chat.completions.create(
             model=self.model,
