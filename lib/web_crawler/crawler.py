@@ -2,6 +2,7 @@
 A web crawler, started by jordynfinity and ditto on 8/31/24
 """
 import hashlib
+import re
 
 import bs4
 import requests
@@ -9,7 +10,7 @@ from duckduckgo_search import DDGS
 
 from lib.tools.files import change_to_project_root
 
-START_SEARCH = "python programming beginner to advanced".lower()
+START_SEARCH = "python".lower()
 
 
 def extract_links_from_soup(soup):
@@ -62,6 +63,14 @@ def fetch_soup(url):
 def search(search_string):
     results = DDGS().text(search_string, safesearch='off', timelimit='y', max_results=100)
     links = [x['href'] for x in results]
+    patterns = [
+        re.compile(r'^https://geeksforgeeks\.com/.*'),
+        re.compile(r'^https://codeacademy\.com/.*'),
+        re.compile(r'^https://www\.code\.org/.*')
+    ]
+
+    filtered_links = [url for url in links if any(pattern.match(url) for pattern in patterns)]
+    return filtered_links
     return links
 
 
